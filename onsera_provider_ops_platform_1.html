@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onsera Provider Operations Platform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:12px;background:#f8f9fa;color:#212529;padding:1rem}
+h1{font-size:15px;font-weight:600;color:#1a3a5c;margin-bottom:3px}
+.subtitle{font-size:10px;color:#888;margin-bottom:.75rem}
+.tabs{display:flex;gap:0;border-bottom:2px solid #dee2e6;margin-bottom:1rem;flex-wrap:wrap;background:#f1f3f5}
+.tab{padding:8px 12px;cursor:pointer;font-size:11px;font-weight:600;color:#6c757d;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.tab.active{color:#212529;border-bottom:3px solid #5179F4}
+.panel{display:none}.panel.active{display:block}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1rem}
+.sc{background:#fff;border:0.5px solid #dee2e6;border-radius:8px;padding:.6rem .9rem}
+.sc.hl{border:1.5px solid #5179F4}.sc.warn{background:#fff8e1}.sc.ok{background:#e8f5e9}
+.sl{font-size:10px;color:#6c757d;margin:0 0 2px}.sv{font-size:17px;font-weight:600;color:#212529;margin:0}
+.ss{font-size:10px;color:#6c757d;margin:2px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{padding:6px 7px;text-align:left;font-weight:600;font-size:10px;color:#fff;background:#1a3a5c;border-right:0.5px solid #0d2b47;white-space:nowrap;vertical-align:bottom}
+td{padding:5px 7px;border-bottom:0.5px solid #e9ecef;font-size:11px;vertical-align:middle}
+tr.alt td{background:#fafafa}tr:hover td{background:#f8f9fa}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:9.5px;font-weight:600;white-space:nowrap}
+.bfull{background:#EAF3DE;color:#27500A}.btti{background:#E6F1FB;color:#0C447C}
+.bred{background:#FAEEDA;color:#633806}.brst{background:#FAECE7;color:#712B13}
+.bt1{background:#FCEBEB;color:#791F1F}.bok{background:#EAF3DE;color:#27500A}
+.bnlc{background:#E6F1FB;color:#0C447C}.bhired{background:#EAF3DE;color:#27500A}
+.bp1{background:#E3F5FF;color:#0057A8}.bp2{background:#F3EEFE;color:#5A3AAF}
+.bpriya{background:#E1F5EE;color:#085041}.bgap{background:#FAEEDA;color:#854F0B}
+.ccard{background:#fff;border:0.5px solid #dee2e6;border-radius:10px;padding:.9rem;margin-bottom:.75rem}
+.ctitle{font-weight:600;font-size:12px;color:#212529;margin-bottom:.5rem;padding-bottom:.4rem;border-bottom:0.5px solid #dee2e6}
+.segbar{display:flex;height:10px;border-radius:4px;overflow:hidden;gap:1px;margin:4px 0}
+.seg{height:100%}
+.fr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem;align-items:center}
+.fr input,.fr select{padding:5px 8px;border:0.5px solid #ced4da;border-radius:6px;background:#fff;color:#212529;font-size:11px;font-family:Arial,sans-serif}
+.fr input{flex:1;min-width:130px}
+.nb{background:#f8f9fa;border-left:3px solid #ced4da;border-radius:0 6px 6px 0;padding:.6rem 1rem;margin-top:.75rem;font-size:10.5px;color:#6c757d;line-height:1.6}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1rem}
+.cc{background:#fff;border:0.5px solid #dee2e6;border-radius:8px;padding:.6rem .9rem;text-align:center}
+.cc-val{font-size:18px;font-weight:600}.cc-lbl{font-size:9.5px;color:#6c757d}
+.toggle-bar{display:flex;gap:6px;margin-bottom:.75rem;flex-wrap:wrap;align-items:center}
+.tbtn{padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid #dee2e6;background:#fff;color:#6c757d}
+.tbtn.ta{border-color:#5179F4;background:#5179F4;color:#fff}
+.tbtn.tb{border-color:#009B76;background:#009B76;color:#fff}
+.shdr td{background:#2d6a9f;color:#fff;font-weight:600;font-size:10px;padding:6px 7px}
+.ssel{padding:2px 4px;border:0.5px solid #ced4da;border-radius:5px;font-size:10px;background:#fff;color:#212529}
+</style>
+</head>
+<body>
+<h1>Onsera Health — Provider Operations Platform</h1>
+<p class="subtitle">Provider licensing | Collaboration costs | Coverage forecast | Capacity planning | Phased approach | 2024-2025</p>
+<div class="tabs">
+  <button class="tab active" onclick="show('overview')">Overview</button>
+  <button class="tab" onclick="show('phased')">Phased Licensing</button>
+  <button class="tab" onclick="show('collab')">Collab Costs</button>
+  <button class="tab" onclick="show('coverage')">State Coverage</button>
+  <button class="tab" onclick="show('capacity')">Capacity</button>
+  <button class="tab" onclick="show('roster')">Provider Roster</button>
+  <button class="tab" onclick="show('guide')">NP State Guide</button>
+  <button class="tab" onclick="show('calc')">License Cost Calc</button>
+  <button class="tab" onclick="show('collab-physician')">NP ↔ Collab Physician</button>
+  <button class="tab" onclick="show('passthrough')">Pass-Through Fees</button>
+  <button class="tab" onclick="show('np-state-guide')">NP State Guide+</button>
+  <button class="tab" onclick="show('np-roster-strategy')">NP Roster & Strategy</button>
+  <button class="tab" onclick="show('map')">Coverage Map</button>
+</div>
+<div id="panel-overview" class="panel active"></div>
+<div id="panel-phased" class="panel"></div>
+<div id="panel-collab" class="panel"></div>
+<div id="panel-coverage" class="panel"></div>
+<div id="panel-capacity" class="panel"></div>
+<div id="panel-roster" class="panel"></div>
+<div id="panel-guide" class="panel"></div>
+<div id="panel-calc" class="panel"></div>
+<div id="panel-collab-physician" class="panel"></div>
+<div id="panel-passthrough" class="panel"></div>
+<div id="panel-np-state-guide" class="panel"></div>
+<div id="panel-np-roster-strategy" class="panel"></div>
+<div id="panel-map" class="panel"></div>
+<script>
+var SCOPE_FULL=["AK","AZ","CO","DC","DE","HI","IA","ID","IL","KY","ME","MD","MA","MI","MN","MT","NV","NH","NM","NY","ND","OH","OR","RI","SD","UT","VT","WA","WI","WY"];
+var SCOPE_TTI=["NE","AR"];
+var SCOPE_REDUCED=["CT","GA","IN","KS","LA","NC","NJ","OK","SC","TN","TX","WV"];
+var SCOPE_RESTRICTED=["AL","FL","MO","MS","PA"];
+var COLLAB_STATES=["AL","AR","CT","FL","GA","IN","KS","LA","MO","MS","NC","NE","NJ","OK","PA","SC","TN","TX","WV"];
+var TIER1=["AL","GA","SC","TN","MS","IN","OK"];
+var NLC_NON=["CA","MI","NY","PA","DC","MA","WI","GA","HI","IL","WA"];
+var PHP={"MA":8,"PA":13,"OR":1,"TX":6,"VA":2,"NC":8,"FL":6,"NY":18,"MI":5,"MO":5,"TN":10,"WI":1,"MS":1,"SC":3,"KS":1,"NJ":17,"IL":2,"OH":2,"GA":2,"RI":1,"CT":3,"NV":1,"MD":1,"CA":2};
+var WD={"FL":619,"CO":103,"MN":36,"AZ":30,"TX":30,"OH":26,"WI":25,"MO":16,"IL":15,"UT":14,"PA":12,"NC":11,"ME":10,"GA":10,"ND":9,"NV":9,"VA":9,"IN":8,"TN":8,"NY":7,"CA":5,"MS":5,"AL":4,"KS":4,"RI":4,"NH":3,"AR":2,"MD":2,"NJ":2,"SC":2,"KY":1,"MA":1,"MI":1};
+var SN={"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"DC","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"};
+var WKS={"AL":[2,4],"AK":[8,16],"AZ":[4,8],"AR":[4,8],"CA":[10,16],"CO":[4,6],"CT":[4,8],"DE":[4,8],"DC":[4,10],"FL":[4,10],"GA":[4,8],"HI":[7,10],"ID":[6,10],"IL":[3,6],"IN":[4,8],"IA":[4,8],"KS":[3,6],"KY":[2,3],"LA":[4,8],"ME":[3,6],"MD":[4,10],"MA":[6,10],"MI":[6,10],"MN":[6,12],"MS":[4,8],"MO":[8,14],"MT":[4,8],"NE":[4,10],"NV":[4,8],"NH":[6,16],"NJ":[8,14],"NM":[4,8],"NY":[6,10],"NC":[4,8],"ND":[3,6],"OH":[8,16],"OK":[3,6],"OR":[4,8],"PA":[12,20],"RI":[6,10],"SC":[3,6],"SD":[4,8],"TN":[6,10],"TX":[4,8],"UT":[3,6],"VT":[3,6],"VA":[6,8],"WA":[1,2],"WV":[2,4],"WI":[3,6],"WY":[4,8]};
+var NOTES={"AL":"ABME commencement form; 9-FTE global physician cap","CA":"Slowest; plan 3-4 months; no temp license","PA":"12-20 weeks; no temp license; submit immediately","OH":"10-15 business days once docs received","NJ":"CDS reg $40 separate; joint physician protocol","MO":"APRN Document of Recognition required","TX":"Jurisprudence exam $25; 400 hrs NP practice in 24 months","FL":"NPs CANNOT prescribe CII-CIV","WA":"FASTEST - 7 business day target","KY":"Target 14 business days","NH":"Highly variable timeline","IN":"Separate Rx authority application","CO":"Separate RXN prescriptive authority application","AR":"Separate Rx; temp excludes Rx","MD":"CDS registration required","NE":"2000 hrs or Transition to Practice agreement","MI":"Human trafficking + implicit bias training required","MN":"Post-grad practice verification form required","OR":"45 pharmacology hrs required","ID":"30 pharmacology CE hrs required"};
+var TEMP={"AL":1,"AK":1,"AZ":1,"AR":1,"CT":1,"DE":1,"DC":1,"GA":1,"ID":1,"IL":1,"KS":1,"LA":1,"MD":1,"MO":1,"NE":1,"NV":1,"NH":1,"NM":1,"ND":1,"OH":1,"OK":1,"TX":1,"WA":1};
+var BOARD_FEE={"AL":150,"AK":175,"AZ":150,"CA":300,"CO":150,"CT":200,"DE":150,"DC":230,"FL":150,"GA":75,"HI":75,"ID":125,"IL":80,"IN":125,"IA":100,"KS":75,"KY":75,"LA":200,"ME":100,"MD":150,"MA":175,"MI":120,"MN":105,"MS":100,"MO":100,"MT":100,"NE":150,"NV":100,"NH":150,"NJ":180,"NM":100,"NY":143,"NC":75,"ND":100,"OH":150,"OK":100,"OR":225,"PA":100,"RI":135,"SC":75,"SD":100,"TN":100,"TX":139,"UT":75,"VT":135,"VA":125,"WA":125,"WV":100,"WI":100,"WY":100};
+
+var PR={
+  "Allison Josey":{role:"NP",type:"hired",hrs:40,states:new Set(["AL","AK","AZ","CO","DE","FL","GA","ID","IL","IA","KS","KY","MD","MA","MI","MS","MT","NE","NV","NH","NM","NY","NC","ND","OH","OR","TN","TX","UT","VT","VA","WV","WI"])},
+  "Becky Hamner":{role:"NP",type:"hired",hrs:40,states:new Set(["CA","OR","WA","NM","NV","CO","TX","FL","TN","MI","IL","AK"])},
+  "Bianca Lynch":{role:"NP",type:"hired",hrs:40,states:new Set(["TX","CA","CO","WA","NV","MD","MI","MT","NE","NY","PA","WI"])},
+  "Heather Hanono":{role:"NP",type:"candidate",hrs:20,states:new Set(["AL","AK","AZ","CA","CO","CT","DE","DC","FL","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MI","MO","MT","NV","NH","NJ","ND","NM","NY","OH","OR","PA","RI","SD","TX","UT","VT","VA","WA","WV","WI","WY"])},
+  "Priya Philip":{role:"MD",type:"hired",hrs:20,states:new Set(["AR","CA","FL","IA","IL","OK","LA","MA","MN","MO","ND","TX","WI"])}
+};
+var ALL51=["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+var ZV_PLAT=28,ZV_VER=6,ZV_ELV=20,ZV_CB=600,ZV_PS=150,ZV_T1=875,ZV_NP=300,ZV_RN=300,ZV_REN=200;
+
+function sc(s){if(SCOPE_FULL.indexOf(s)>-1)return"Full";if(SCOPE_TTI.indexOf(s)>-1)return"TTI";if(SCOPE_RESTRICTED.indexOf(s)>-1)return"Restricted";if(SCOPE_REDUCED.indexOf(s)>-1)return"Reduced";return"Unknown";}
+function pts(s){return(PHP[s]||0)+(WD[s]||0);}
+function isC(s){return COLLAB_STATES.indexOf(s)>-1;}
+function isT1(s){return TIER1.indexOf(s)>-1;}
+function dl(n){return"$"+Math.round(n).toLocaleString();}
+function scCls(s){var x=sc(s);return x==="Full"?"bfull":x==="TTI"?"btti":x==="Reduced"?"bred":"brst";}
+function spdC(a,b){var v=(a+b)/2;return v<=3?"#639922":v<=6?"#BA7517":v<=10?"#D85A30":"#7F77DD";}
+
+function collabCost(licStates){
+  var std=Array.from(licStates).filter(function(s){return isC(s)&&!isT1(s);});
+  var t1=Array.from(licStates).filter(function(s){return isT1(s);});
+  if(!std.length&&!t1.length)return{base:0,ps:0,t1c:0,total:0,std:std,t1:t1};
+  return{base:ZV_CB,ps:std.length*ZV_PS,t1c:t1.length*ZV_T1,total:ZV_CB+std.length*ZV_PS+t1.length*ZV_T1,std:std,t1:t1};
+}
+
+function phasePri(lic){
+  var p1=[],p2=[],p3=[];
+  ALL51.forEach(function(s){
+    if(lic.has(s))return;
+    var x=sc(s),p=pts(s);
+    if(x==="Full"||x==="TTI")p1.push({s:s,pts:p,sc:x,collab:isC(s),t1:isT1(s)});
+    else if(x==="Reduced")p2.push({s:s,pts:p,sc:x,collab:true,t1:isT1(s)});
+    else p3.push({s:s,pts:p,sc:x,collab:true,t1:isT1(s)});
+  });
+  p1.sort(function(a,b){return b.pts-a.pts;});
+  p2.sort(function(a,b){return b.pts-a.pts;});
+  p3.sort(function(a,b){return b.pts-a.pts;});
+  return{p1:p1,p2:p2,p3:p3};
+}
+
+// OVERVIEW
+function renderOverview(){
+  var allCov=new Set();
+  Object.keys(PR).forEach(function(k){PR[k].states.forEach(function(s){allCov.add(s);});});
+  var patSt=ALL51.filter(function(s){return pts(s)>0;});
+  var covPt=patSt.filter(function(s){return allCov.has(s);}).length;
+  var totPts=patSt.reduce(function(a,s){return a+pts(s);},0);
+  var covPts=patSt.filter(function(s){return allCov.has(s);}).reduce(function(a,s){return a+pts(s);},0);
+  var totCollab=0;
+  ["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono"].forEach(function(k){totCollab+=collabCost(PR[k].states).total;});
+  var platCost=(ZV_PLAT+ZV_VER+ZV_ELV)*4;
+
+  var h='<div class="sg">'
+    +'<div class="sc"><p class="sl">Total eligible lives</p><p class="sv">1,302</p><p class="ss">PHP 120 | WellDyne 1,182</p></div>'
+    +'<div class="sc ok"><p class="sl">Active patients at launch</p><p class="sv">~300</p><p class="ss">Grows to ~900 by month 6</p></div>'
+    +'<div class="sc hl"><p class="sl">Patient states covered</p><p class="sv">'+covPt+'/'+patSt.length+'</p><p class="ss">'+Math.round(covPts/totPts*100)+'% of eligible lives</p></div>'
+    +'<div class="sc warn"><p class="sl">Monthly collab cost (4 NPs)</p><p class="sv">'+dl(totCollab)+'</p><p class="ss">Base + per-state + Tier 1</p></div>'
+    +'<div class="sc"><p class="sl">Zivian platform/mo</p><p class="sv">'+dl(platCost)+'</p><p class="ss">4 providers incl. Verify+Elevate</p></div>'
+    +'<div class="sc"><p class="sl">Total Zivian spend/mo</p><p class="sv">'+dl(totCollab+platCost)+'</p></div>'
+    +'</div>';
+
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem">';
+  var strats=[
+    {t:"Phase 1 — Now to Month 3",c:"#5179F4",items:["License Full & TTI practice states with patient demand first","No collaboration cost in Full practice states","MN, AZ, OH, NY, WI, UT, ME, MA top targets","License Priya in Full/TTI states she does not yet cover"]},
+    {t:"Phase 2 — Month 3 to Month 6",c:"#009B76",items:["License Reduced practice states with patient demand","Collaboration required — $600 base + $150/state","Prioritize states where Priya is licensed to avoid Zivian MD fees","NC, NJ, GA, SC, IN top targets"]},
+    {t:"Collab Cost Strategy",c:"#F26B43",items:["Tier 1 (AL,GA,SC,TN,MS,IN,OK): $875/collab vs $150/state","Use Priya in OK, MO, LA, MN, IA — she is already licensed","License Priya in high-volume Reduced states (NC, NJ, PA) to replace Zivian physicians","Target: reduce Zivian collab by Month 6 via Priya coverage"]}
+  ];
+  strats.forEach(function(st){
+    h+='<div class="ccard"><p class="ctitle" style="color:'+st.c+'">'+st.t+'</p>';
+    st.items.forEach(function(item){h+='<p style="font-size:10.5px;color:#6c757d;padding:3px 0;border-bottom:0.5px solid #f1f3f5">'+item+'</p>';});
+    h+='</div>';
+  });
+  h+='</div>';
+
+  h+='<p style="font-size:11px;font-weight:600;margin-bottom:.4rem">Patient Growth & Zivian Cost Scaling</p>';
+  h+='<div class="tw"><table><thead><tr><th>Period</th><th>Active Patients</th><th>Zivian Platform/mo</th><th>Est. Monthly Collab</th><th>Total Zivian/mo</th><th>Key milestone</th></tr></thead><tbody>';
+  var phases=[
+    {lbl:"Launch (Now)",pts:300,cMult:1.0,note:"Base team + Heather 1099; Phase 1 applications submitted"},
+    {lbl:"Month 3",pts:900,cMult:1.25,note:"Phase 1 licenses issued; Phase 2 applications submitted; Priya licensing underway"},
+    {lbl:"Month 6",pts:900,cMult:0.85,note:"Phase 2 issued; Priya covers several Reduced states; Zivian collab spend decreasing"}
+  ];
+  phases.forEach(function(ph,i){
+    var pc=platCost;
+    var cc=Math.round(totCollab*ph.cMult);
+    h+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:600">'+ph.lbl+'</td><td>'+ph.pts+'</td><td>'+dl(pc)+'</td><td>'+dl(cc)+'</td><td style="font-weight:600;color:#5179F4">'+dl(pc+cc)+'</td><td style="font-size:10px;color:#6c757d">'+ph.note+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="nb">Collaboration costs based on Zivian Connect pricing: $600 base per APP/month + $150 per standard collaboration state + $875 flat per Tier 1 state. Platform: $28+$6+$20 per provider/month. As Phase 1 states are licensed (Full/TTI), zero additional collab cost is incurred. Phase 2 Reduced states each add $150/month per NP. Priya Philip coverage replaces Zivian-sourced physicians where she is licensed, eliminating those per-state fees.</div>';
+  document.getElementById('panel-overview').innerHTML=h;
+}
+
+// PHASED LICENSING
+var ACTIVE_PROV='allison';
+function renderPhased(){
+  var h='<div class="toggle-bar">';
+  var pkeys=["allison","becky","bianca","heather","priya"];
+  var pnames=["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono","Priya Philip"];
+  pnames.forEach(function(n,i){
+    h+='<button class="tbtn'+(i===0?" ta":"") +'" id="pbtn-'+pkeys[i]+'" onclick="showProv(\''+pkeys[i]+'\')">'+n+'</button>';
+  });
+  h+='</div><div id="prov-content"></div>';
+  document.getElementById('panel-phased').innerHTML=h;
+  showProv('allison');
+}
+
+function showProv(key){
+  ACTIVE_PROV=key;
+  document.querySelectorAll('#panel-phased .tbtn').forEach(function(b){b.className='tbtn';});
+  var btn=document.getElementById('pbtn-'+key);
+  if(btn)btn.className='tbtn ta';
+  var nm={"allison":"Allison Josey","becky":"Becky Hamner","bianca":"Bianca Lynch","heather":"Heather Hanono","priya":"Priya Philip"}[key];
+  var p=PR[nm];if(!p)return;
+  var ph=phasePri(p.states);
+  var cc=p.role==="NP"?collabCost(p.states):{total:0,std:[],t1:[]};
+
+  var h='<div class="sg">'
+    +'<div class="sc"><p class="sl">Currently licensed</p><p class="sv">'+p.states.size+'</p></div>'
+    +'<div class="sc ok"><p class="sl">Phase 1 (Full/TTI)</p><p class="sv">'+ph.p1.length+'</p><p class="ss">'+ph.p1.filter(function(x){return!x.collab;}).length+' no collab | '+ph.p1.filter(function(x){return x.collab;}).length+' TTI w/collab</p></div>'
+    +'<div class="sc warn"><p class="sl">Phase 2 (Reduced)</p><p class="sv">'+ph.p2.length+'</p><p class="ss">All require collaboration</p></div>'
+    +'<div class="sc"><p class="sl">Phase 3 (Restricted)</p><p class="sv">'+ph.p3.length+'</p><p class="ss">Prioritize Priya or Zivian MD</p></div>';
+  if(p.role==="NP") h+='<div class="sc warn"><p class="sl">Current monthly collab</p><p class="sv">'+dl(cc.total)+'</p></div>';
+  h+='</div>';
+
+  var phDefs=[
+    {lbl:"Phase 1 — Now to Month 3",sub:"Full & TTI practice states. No collaboration required for Full practice states. Submit applications immediately.",c:"#5179F4",data:ph.p1,badge:"bp1"},
+    {lbl:"Phase 2 — Month 3 to Month 6",sub:"Reduced practice states — collaboration required. Prioritize states where Priya is licensed to avoid Zivian fees.",c:"#009B76",data:ph.p2,badge:"bp2"},
+    {lbl:"Phase 3 — Month 6+",sub:"Restricted practice states — NPs cannot independently prescribe CII-CIV. Use Priya (if licensed) or Zivian collaborating MD.",c:"#F26B43",data:ph.p3,badge:"brst"}
+  ];
+
+  phDefs.forEach(function(pd){
+    if(!pd.data.length)return;
+    h+='<div class="ccard"><p class="ctitle" style="color:'+pd.c+'">'+pd.lbl+' ('+pd.data.length+' states)</p>';
+    h+='<p style="font-size:10px;color:#6c757d;margin-bottom:.5rem">'+pd.sub+'</p>';
+    h+='<div class="tw"><table><thead><tr><th>State</th><th>Patients</th><th>Scope</th><th>Collab Req.</th><th>Tier 1</th><th>Priya Licensed</th><th>Processing</th><th>Add\'l collab cost/mo</th></tr></thead><tbody>';
+    pd.data.forEach(function(x,i){
+      var w=WKS[x.s]||[4,8];
+      var pri=PR["Priya Philip"].states.has(x.s);
+      var addCost=x.t1?dl(ZV_T1)+" flat":x.collab?dl(ZV_PS)+"/state":"None";
+      h+='<tr'+(i%2===1?' class="alt"':'')+'>'
+        +'<td style="font-weight:600">'+SN[x.s]+'</td>'
+        +'<td>'+x.pts+'</td>'
+        +'<td><span class="badge '+scCls(x.s)+'">'+x.sc+'</span></td>'
+        +'<td>'+(x.collab?'<span class="badge brst">Required</span>':'<span class="badge bfull">No</span>')+'</td>'
+        +'<td>'+(x.t1?'<span class="badge bt1">Tier 1</span>':'-')+'</td>'
+        +'<td>'+(pri?'<span class="badge bpriya">Yes</span>':'<span style="font-size:10px;color:#6c757d">Not yet</span>')+'</td>'
+        +'<td><span style="font-size:10px;color:'+spdC(w[0],w[1])+'">'+w[0]+'-'+w[1]+' wks</span></td>'
+        +'<td style="color:'+(x.collab?'#F26B43':'#009B76')+';font-weight:500">'+addCost+'</td>'
+        +'</tr>';
+    });
+    h+='</tbody></table></div></div>';
+  });
+  h+='<div class="nb">Phase 1 adds zero collaboration cost. Each Phase 2 state adds $'+ZV_PS+'/month per standard state (on top of the $'+ZV_CB+' base). Tier 1 states cost $'+ZV_T1+' flat per collaboration. Where Priya Philip is licensed, she can serve as collaborating physician — eliminating the Zivian per-state fee. Priority: get Priya licensed in NC, NJ, PA, TN, GA to reduce monthly spend.</div>';
+  document.getElementById('prov-content').innerHTML=h;
+}
+
+// COLLAB COSTS
+var COLLAB_V='current';
+function renderCollab(){
+  var h='<div class="toggle-bar"><span style="font-size:11px;font-weight:600;color:#6c757d">Licensing phase:</span>'
+    +'<button class="tbtn ta" id="cv-current" onclick="setCV(\'current\')">Current licenses</button>'
+    +'<button class="tbtn" id="cv-p1" onclick="setCV(\'p1\')">+ Phase 1 complete</button>'
+    +'<button class="tbtn" id="cv-p2" onclick="setCV(\'p2\')">+ Phase 2 complete</button>'
+    +'</div><div id="collab-content"></div>';
+  document.getElementById('panel-collab').innerHTML=h;
+  setCV('current');
+}
+function setCV(v){
+  COLLAB_V=v;
+  document.querySelectorAll('#panel-collab .tbtn').forEach(function(b){b.className='tbtn';});
+  var btn=document.getElementById('cv-'+v);if(btn)btn.className='tbtn ta';
+
+  var pSets={};
+  Object.keys(PR).forEach(function(k){pSets[k]=new Set(PR[k].states);});
+  if(v==='p1'||v==='p2'){
+    ["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono"].forEach(function(k){
+      ALL51.forEach(function(s){if((sc(s)==='Full'||sc(s)==='TTI')&&pts(s)>0)pSets[k].add(s);});
+    });
+  }
+  if(v==='p2'){
+    ["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono"].forEach(function(k){
+      ALL51.forEach(function(s){if(sc(s)==='Reduced'&&pts(s)>0)pSets[k].add(s);});
+    });
+  }
+
+  var gt=0;
+  var npKeys=["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono"];
+  npKeys.forEach(function(k){gt+=collabCost(pSets[k]).total;});
+  var plat=(ZV_PLAT+ZV_VER+ZV_ELV)*4;
+
+  var h='<div class="cc-grid">'
+    +'<div class="cc"><p class="cc-val" style="color:#F26B43">'+dl(gt)+'</p><p class="cc-lbl">Monthly collab — all 4 NPs</p></div>'
+    +'<div class="cc"><p class="cc-val" style="color:#5179F4">'+dl(gt*12)+'</p><p class="cc-lbl">Annual collab cost</p></div>'
+    +'<div class="cc"><p class="cc-val" style="color:#009B76">'+dl(plat)+'</p><p class="cc-lbl">Zivian platform/mo (4 provs)</p></div>'
+    +'<div class="cc"><p class="cc-val" style="color:#1a3a5c">'+dl(gt+plat)+'</p><p class="cc-lbl">Total Zivian spend/mo</p></div>'
+    +'</div>';
+
+  npKeys.forEach(function(k,ki){
+    var cc=collabCost(pSets[k]);
+    if(!cc.total&&!cc.std.length&&!cc.t1.length)return;
+    h+='<div class="ccard"><p class="ctitle">'+k+' — '+dl(cc.total)+'/month</p>'
+      +'<div class="sg" style="grid-template-columns:repeat(3,1fr)">'
+      +'<div class="sc"><p class="sl">Base rate</p><p class="sv">'+dl(cc.base)+'</p><p class="ss">/APP/mo</p></div>'
+      +'<div class="sc warn"><p class="sl">Standard states ('+cc.std.length+')</p><p class="sv">'+dl(cc.ps)+'</p><p class="ss">$'+ZV_PS+' x '+cc.std.length+'</p></div>'
+      +'<div class="sc" style="background:#FAECE7"><p class="sl">Tier 1 states ('+cc.t1.length+')</p><p class="sv" style="color:#D85A30">'+dl(cc.t1c)+'</p><p class="ss">$'+ZV_T1+' x '+cc.t1.length+'</p></div>'
+      +'</div>';
+    h+='<div class="tw"><table><thead><tr><th>State</th><th>Scope</th><th>Collab type</th><th>Monthly cost</th><th>Priya can cover?</th><th>Total patients</th></tr></thead><tbody>';
+    var all=[...cc.std,...cc.t1].sort();
+    all.forEach(function(s,i){
+      var t1=isT1(s);
+      var pri=PR["Priya Philip"].states.has(s);
+      h+='<tr'+(i%2===1?' class="alt"':'')+'>'
+        +'<td style="font-weight:600">'+SN[s]+'</td>'
+        +'<td><span class="badge '+scCls(s)+'">'+sc(s)+'</span></td>'
+        +'<td><span class="badge '+(t1?'bt1':'bred')+'">'+(t1?'Tier 1':'Standard')+'</span></td>'
+        +'<td style="font-weight:600;color:#F26B43">'+(t1?dl(ZV_T1):dl(ZV_CB)+' base + '+dl(ZV_PS)+'/mo')+'</td>'
+        +'<td>'+(pri?'<span class="badge bpriya">Yes — use Priya</span>':'<span style="font-size:10px;color:#6c757d">No — Zivian MD</span>')+'</td>'
+        +'<td>'+pts(s)+'</td>'
+        +'</tr>';
+    });
+    h+='</tbody></table></div></div>';
+  });
+  h+='<div class="nb">Collab formula: $'+ZV_CB+' base per APP/month + $'+ZV_PS+' per standard state/month. Tier 1 states (AL, GA, SC, TN, MS, IN, OK) charged at $'+ZV_T1+' flat per collaboration. Base rate applies if any collab states exist. Toggle phases above to model how licensing up changes monthly costs. States where Priya is licensed can eliminate the Zivian physician sourcing fee for that state.</div>';
+  document.getElementById('collab-content').innerHTML=h;
+}
+
+// STATE COVERAGE
+var PT_VIEW='combined';
+function renderCoverage(){
+  var h='<div class="fr">'
+    +'<select onchange="PT_VIEW=this.value;renderCovTable()"><option value="combined">Combined</option><option value="php">PHP only</option><option value="welldyne">WellDyne only</option></select>'
+    +'<input type="text" id="cov-search" placeholder="Search state..." oninput="renderCovTable()">'
+    +'</div><div id="cov-tbl"></div>';
+  document.getElementById('panel-coverage').innerHTML=h;
+  renderCovTable();
+}
+function renderCovTable(){
+  var q=(document.getElementById('cov-search')||{value:""}).value.toLowerCase();
+  var pv=PT_VIEW;
+  var ss=ALL51.filter(function(s){
+    var p=pv==='php'?(PHP[s]||0):pv==='welldyne'?(WD[s]||0):pts(s);
+    return p>0&&(SN[s]||s).toLowerCase().includes(q);
+  }).sort(function(a,b){
+    var pa=pv==='php'?(PHP[a]||0):pv==='welldyne'?(WD[a]||0):pts(a);
+    var pb=pv==='php'?(PHP[b]||0):pv==='welldyne'?(WD[b]||0):pts(b);
+    return pb-pa;
+  });
+  var provs=Object.keys(PR);
+  var h='<div class="tw"><table><thead><tr><th>State</th><th>PHP</th><th>WellDyne</th><th>Total</th><th>Scope</th><th>Collab</th>';
+  provs.forEach(function(k){h+='<th>'+k.split(' ')[0]+'</th>';});
+  h+='<th>Priya collab?</th></tr></thead><tbody>';
+  ss.forEach(function(s,i){
+    var p=pv==='php'?(PHP[s]||0):pv==='welldyne'?(WD[s]||0):pts(s);
+    var priC=isC(s)&&PR["Priya Philip"].states.has(s);
+    h+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:600">'+SN[s]+'</td><td>'+(PHP[s]||0)+'</td><td>'+(WD[s]||0)+'</td><td style="font-weight:600">'+p+'</td>'
+      +'<td><span class="badge '+scCls(s)+'">'+sc(s)+'</span></td>'
+      +'<td>'+(isC(s)?'<span class="badge brst">Req</span>':'<span class="badge bfull">No</span>')+'</td>';
+    provs.forEach(function(k){h+='<td style="text-align:center">'+(PR[k].states.has(s)?'<span style="color:#009B76;font-size:13px">&#10003;</span>':'-')+'</td>';});
+    h+='<td>'+(priC?'<span class="badge bpriya">Yes</span>':'-')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('cov-tbl').innerHTML=h;
+}
+
+// CAPACITY
+var CAP={sp:75,ap:18,vl:20,ch:20,cm:'mixed'};
+function renderCapacity(){
+  var h='<div class="fr">'
+    +'<select onchange="CAP.sp=+this.value.split(\',\')[0];CAP.ap=+this.value.split(\',\')[1];renderCapTab()"><option value="80,15">80/15/5 (32 sync)</option><option value="75,18" selected>75/18/7 (30 sync) — recommended</option><option value="70,20">70/20/10 (28 sync)</option></select>'
+    +'<select onchange="CAP.vl=+this.value;renderCapTab()"><option value="20">20 min (2/hr)</option><option value="15">15 min (3/hr)</option></select>'
+    +'<select onchange="CAP.ch=+this.value;renderCapTab()"><option value="20">Heather 20h</option><option value="25">Heather 25h</option><option value="40">Heather 40h</option></select>'
+    +'<select onchange="CAP.cm=this.value;renderCapTab()"><option value="mixed">Heather mixed</option><option value="async">Heather async-only</option></select>'
+    +'</div><div id="cap-tab"></div>';
+  document.getElementById('panel-capacity').innerHTML=h;
+  renderCapTab();
+}
+function renderCapTab(){
+  var sp=CAP.sp/100,ap=CAP.ap/100,vph=CAP.vl===15?3:2;
+  var provs=[
+    {n:"Allison Josey",h:40,role:"NP"},
+    {n:"Becky Hamner",h:40,role:"NP"},
+    {n:"Bianca Lynch",h:40,role:"NP"},
+    {n:"Priya Philip",h:20,role:"MD"},
+    {n:"Heather Hanono",h:CAP.ch,role:"NP",async:CAP.cm==='async'}
+  ];
+  var tS=0,tV=0,tA=0;
+  provs.forEach(function(p){var spv=p.async?0:sp,apv=p.async?0.7:ap;tS+=Math.round(p.h*spv);tV+=Math.round(p.h*spv)*vph;tA+=Math.round(p.h*apv);});
+  var h='<div class="sg">'
+    +'<div class="sc hl"><p class="sl">Weekly sync visits</p><p class="sv">'+tV+'</p><p class="ss">~'+Math.round(tV/5)+'/day</p></div>'
+    +'<div class="sc"><p class="sl">Patients supportable/mo</p><p class="sv">~'+Math.round(tV/4)+'</p><p class="ss">4 visits avg/patient</p></div>'
+    +'<div class="sc ok"><p class="sl">Async hrs/wk</p><p class="sv">'+tA+'</p></div>'
+    +'<div class="sc '+(Math.round(tV/4)>=300?'ok':'warn')+'"><p class="sl">300 pt target</p><p class="sv">'+(Math.round(tV/4)>=300?"Met":"Needs more")+'</p></div>'
+    +'</div>';
+  h+='<div style="display:grid;grid-template-columns:155px 1fr 50px 55px 65px 55px 50px;gap:5px;font-size:10px;color:#6c757d;padding-bottom:4px;border-bottom:0.5px solid #dee2e6;margin-bottom:4px"><span>Provider</span><span>Split</span><span>Hrs</span><span>Sync</span><span>Visits/wk</span><span>Async</span><span>Admin</span></div>';
+  provs.forEach(function(p){
+    var spv=p.async?0:sp,apv=p.async?0.7:ap,adv=1-spv-apv;
+    var sH=Math.round(p.h*spv),aH=Math.round(p.h*apv),adH=p.h-sH-aH,vis=sH*vph;
+    var bS=Math.round(spv*100),bA=Math.round(apv*100),bAd=Math.round(adv*100);
+    h+='<div style="display:grid;grid-template-columns:155px 1fr 50px 55px 65px 55px 50px;gap:5px;align-items:center;padding:4px 0;border-bottom:0.5px solid #f1f3f5;font-size:11px">'
+      +'<span style="font-weight:600">'+p.n.split(' ')[0]+' '+p.n.split(' ')[1][0]+'.<span class="badge '+(p.role==="NP"?"btti":"bpriya")+'" style="margin-left:4px">'+(p.h===40?'FT':p.h+'h')+'</span></span>'
+      +'<span><div class="segbar"><div class="seg" style="background:#5179F4;width:'+bS+'%"></div><div class="seg" style="background:#009B76;width:'+bA+'%"></div><div class="seg" style="background:#888;width:'+bAd+'%"></div></div></span>'
+      +'<span>'+p.h+'h</span><span>'+sH+'h</span><span style="font-weight:600">'+vis+'</span><span>'+aH+'h</span><span>'+adH+'h</span></div>';
+  });
+  h+='<div style="display:grid;grid-template-columns:155px 1fr 50px 55px 65px 55px 50px;gap:5px;font-weight:600;font-size:11px;padding:5px;background:#f1f3f5;border-radius:6px;margin-top:4px"><span>Total</span><span></span><span></span><span>'+tS+'h</span><span style="color:#5179F4">'+tV+'</span><span>'+tA+'h</span><span></span></div>';
+  h+='<div class="nb" style="margin-top:.75rem">Sync = scheduled patient visits. Async = chart review, lab results, messaging, prescribing. Admin = team meetings, training, documentation. Platform: Mon-Fri 8am-10pm ET.</div>';
+  document.getElementById('cap-tab').innerHTML=h;
+}
+
+// ROSTER
+function renderRoster(){
+  var h='<div class="tw"><table><thead><tr><th>Provider</th><th>Role</th><th>Status</th><th>Hrs/wk</th><th>Active states</th><th>Collab states</th><th>Tier 1 states</th><th>Monthly collab est.</th></tr></thead><tbody>';
+  Object.keys(PR).forEach(function(k,i){
+    var p=PR[k];
+    var cc=p.role==='NP'?collabCost(p.states):{total:0,std:[],t1:[]};
+    h+='<tr'+(i%2===1?' class="alt"':'')+'>'
+      +'<td style="font-weight:600">'+k+'</td>'
+      +'<td><span class="badge '+(p.role==='NP'?'btti':'bpriya')+'">'+p.role+'</span></td>'
+      +'<td><span class="badge '+(p.type==='hired'?'bhired':'bp1')+'">'+p.type+'</span></td>'
+      +'<td>'+p.hrs+'h/wk</td>'
+      +'<td>'+p.states.size+'</td>'
+      +'<td>'+(p.role==='NP'?cc.std.length:'N/A')+'</td>'
+      +'<td>'+(p.role==='NP'?cc.t1.length:'N/A')+'</td>'
+      +'<td style="font-weight:600;color:'+(cc.total>0?'#F26B43':'#009B76')+'">'+(p.role==='NP'?dl(cc.total):'N/A')+'</td>'
+      +'</tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<p style="font-size:11px;font-weight:600;margin:1rem 0 .4rem">License coverage matrix — all patient states</p>';
+  h+='<div class="tw"><table><thead><tr><th>State</th><th>PHP</th><th>WellDyne</th><th>Scope</th><th>Collab?</th>';
+  Object.keys(PR).forEach(function(k){h+='<th>'+k.split(' ')[0]+'</th>';});
+  h+='</tr></thead><tbody>';
+  ALL51.filter(function(s){return pts(s)>0;}).sort(function(a,b){return pts(b)-pts(a);}).forEach(function(s,i){
+    h+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:600">'+SN[s]+'</td><td>'+(PHP[s]||0)+'</td><td>'+(WD[s]||0)+'</td>'
+      +'<td><span class="badge '+scCls(s)+'">'+sc(s)+'</span></td>'
+      +'<td>'+(isC(s)?'<span class="badge brst">Yes</span>':'<span class="badge bfull">No</span>')+'</td>';
+    Object.keys(PR).forEach(function(k){h+='<td style="text-align:center">'+(PR[k].states.has(s)?'<span style="color:#009B76;font-size:13px">&#10003;</span>':'-')+'</td>';});
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('panel-roster').innerHTML=h;
+}
+
+// NP STATE GUIDE
+function renderGuide(){
+  var h='<div class="fr">'
+    +'<input type="text" id="gs" placeholder="Search state..." oninput="fg()">'
+    +'<select id="gsc" onchange="fg()"><option value="">All scopes</option><option value="Full">Full</option><option value="TTI">TTI</option><option value="Reduced">Reduced</option><option value="Restricted">Restricted</option></select>'
+    +'<select id="gcc" onchange="fg()"><option value="">All</option><option value="collab">Collab required</option><option value="no">No collab</option><option value="tier1">Tier 1</option></select>'
+    +'<select id="gph" onchange="fg()"><option value="">All phases</option><option value="Phase 1">Phase 1</option><option value="Phase 2">Phase 2</option></select>'
+    +'</div><div class="tw"><table><thead><tr><th>State</th><th>Scope</th><th>Collab</th><th>Tier 1</th><th>NLC</th><th>Temp</th><th>Processing</th><th>PHP</th><th>WellDyne</th><th>Phase</th><th>Notes</th></tr></thead><tbody id="guide-body"></tbody></table></div>';
+  document.getElementById('panel-guide').innerHTML=h;
+  fg();
+}
+function fg(){
+  var q=(document.getElementById('gs')||{value:""}).value.toLowerCase();
+  var sf=(document.getElementById('gsc')||{value:""}).value;
+  var cf=(document.getElementById('gcc')||{value:""}).value;
+  var ph=(document.getElementById('gph')||{value:""}).value;
+  var rows='';
+  ALL51.forEach(function(s,i){
+    if(q&&!(SN[s]||s).toLowerCase().includes(q))return;
+    var scv=sc(s);
+    if(sf&&scv!==sf)return;
+    if(cf==='collab'&&!isC(s))return;
+    if(cf==='no'&&isC(s))return;
+    if(cf==='tier1'&&!isT1(s))return;
+    var phv=pts(s)>0?(scv==='Full'||scv==='TTI'?'Phase 1':'Phase 2'):'Other';
+    if(ph&&phv!==ph)return;
+    var w=WKS[s]||[4,8];
+    var nlc=NLC_NON.indexOf(s)>-1?'Non-NLC':'NLC';
+    rows+='<tr'+(i%2===1?' class="alt"':'')+'>'
+      +'<td style="font-weight:600">'+SN[s]+'</td>'
+      +'<td><span class="badge '+scCls(s)+'">'+scv+'</span></td>'
+      +'<td>'+(isC(s)?'<span class="badge brst">Req</span>':'<span class="badge bfull">No</span>')+'</td>'
+      +'<td>'+(isT1(s)?'<span class="badge bt1">T1</span>':'-')+'</td>'
+      +'<td><span class="badge '+(nlc==='NLC'?'bnlc':'bred')+'">'+nlc+'</span></td>'
+      +'<td><span style="color:'+(TEMP[s]?'#009B76':'#F26B43')+';font-size:10px">'+(TEMP[s]?'Yes':'No')+'</span></td>'
+      +'<td><span style="font-size:10px;color:'+spdC(w[0],w[1])+'">'+w[0]+'-'+w[1]+' wks</span></td>'
+      +'<td>'+(PHP[s]||0)+'</td>'
+      +'<td>'+(WD[s]||0)+'</td>'
+      +'<td><span class="badge '+(phv==='Phase 1'?'bp1':phv==='Phase 2'?'bp2':'bred')+'">'+phv+'</span></td>'
+      +'<td style="font-size:10px;color:#6c757d;max-width:200px">'+(NOTES[s]||'')+'</td>'
+      +'</tr>';
+  });
+  document.getElementById('guide-body').innerHTML=rows;
+}
+
+// LICENSE COST CALC
+function renderCalc(){
+  var h='<p style="font-size:11px;font-weight:600;margin-bottom:.75rem">New license cost estimates — Zivian bundled pricing (all providers to all 51 states)</p>';
+  var tB=0,tN=0,tZ=0,tT=0;
+  var provs=["Allison Josey","Becky Hamner","Bianca Lynch","Heather Hanono"];
+  h+='<div class="tw"><table><thead><tr><th>Provider</th><th>New licenses</th><th>State board fees</th><th>Nursys + Edu ($50/lic)</th><th>Zivian NP svc ($300)</th><th>Zivian RN svc ($300)</th><th>Total</th></tr></thead><tbody>';
+  provs.forEach(function(k,i){
+    var p=PR[k];
+    var nd=ALL51.filter(function(s){return!p.states.has(s);});
+    var board=nd.reduce(function(sum,s){return sum+(BOARD_FEE[s]||100);},0);
+    var nursys=nd.length*50;
+    var zNP=nd.length*ZV_NP,zRN=nd.length*ZV_RN;
+    var tot=board+nursys+zNP+zRN;
+    tB+=board;tN+=nursys;tZ+=zNP+zRN;tT+=tot;
+    h+='<tr'+(i%2===1?' class="alt"':'')+'>'
+      +'<td style="font-weight:600">'+k+'</td>'
+      +'<td>'+nd.length+'</td>'
+      +'<td>'+dl(board)+'</td>'
+      +'<td>'+dl(nursys)+'</td>'
+      +'<td>'+dl(zNP)+'</td>'
+      +'<td>'+dl(zRN)+'</td>'
+      +'<td style="font-weight:600;color:#5179F4">'+dl(tot)+'</td>'
+      +'</tr>';
+  });
+  h+='<tr style="background:#E6F1FB"><td style="font-weight:600">Combined total</td><td></td><td style="font-weight:600">'+dl(tB)+'</td><td style="font-weight:600">'+dl(tN)+'</td><td colspan="2" style="font-weight:600">'+dl(tZ)+'</td><td style="font-weight:600;font-size:13px;color:#5179F4">'+dl(tT)+'</td></tr>';
+  h+='</tbody></table></div>';
+  h+='<div class="nb" style="margin-top:.75rem">State board fees from BON websites (2024-2025). Nursys: $30/state + Edu verify: ~$20/state = $50/state. Zivian bundled: $300 NP svc + $300 RN svc per new license. Renewal: $200/license via Zivian. NPDB: $3 one-time per provider. Zivian platform: '+dl((ZV_PLAT+ZV_VER+ZV_ELV)*4)+'/mo for 4 providers.</div>';
+  document.getElementById('panel-calc').innerHTML=h;
+}
+
+function show(key){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  var order=['overview','phased','collab','coverage','capacity','roster','guide','calc','collab-physician','passthrough','np-state-guide','np-roster-strategy','map'];
+  document.querySelectorAll('.tab')[order.indexOf(key)].classList.add('active');
+  document.getElementById('panel-'+key).classList.add('active');
+}
+
+renderOverview();renderPhased();renderCollab();renderCoverage();renderCapacity();renderRoster();renderGuide();renderCalc();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+// ── SHARED DATA & UTILITIES FOR NEW TABS ─────────────────────
+var ZCOLLAB2={std:{base:[600,360,300,240],stateInc:[150,90,75,60],capRestrInc:[250,150,125,100]},t1NP:{perCollab:[875,700,612.50,525]}};
+var ADMIN_FEES_Z={NP:300,RN:300};
+function collabTier2(n){return n>=100?3:n>=40?2:n>=10?1:0;}
+function fmt2(v){return(v===null||v===undefined)?'--':v===0?'$0':'$'+Math.round(v).toLocaleString();}
+
+// NP_STATE_DATA2: [npFee,rxFee,rnFee,bgFee,imlc,minWks,maxWks,temp,tempNote,notes]
+var NP_STATE_DATA2={'Alabama':[150,0,100,45,true,2,4,true,'New grad only','ABME form; physician cap applies'],'Alaska':[175,0,100,35,false,8,16,true,'Up to 6 months','One of the slower states'],'Arizona':[150,0,65,45,true,4,8,true,'Available','Fingerprint BG check adds 2-3 weeks'],'Arkansas':[100,50,75,40,true,4,8,true,'Up to 6 months (no Rx)','Separate Rx authority app; temp excludes Rx'],'California':[300,0,150,49,false,10,16,false,'Not offered','Slowest state; plan 3-4 months; CURES fee extra'],'Colorado':[100,50,100,35,true,4,6,false,'Not offered','Separate prescriptive authority application required'],'Connecticut':[200,0,150,35,true,4,8,true,'New grad only (120 days)',''],'Delaware':[150,0,110,35,true,4,8,true,'90 days','600 hrs in last 2 yrs or 1500 in last 5'],'Washington DC':[230,0,140,45,false,4,10,true,'90-day practice letter','Practice letter within 5 days; CSR for Rx'],'Florida':[150,0,50,45,true,4,10,false,'Not offered','Restricted scope; physician oversight required'],'Georgia':[75,0,40,45,false,4,8,false,'Not offered','Tier 1 collab; in-state address required'],'Hawaii':[140,0,70,35,false,6,12,false,'Not offered','Full practice; no NLC; slower processing'],'Idaho':[100,40,75,35,true,2,6,true,'Available','Separate Rx auth app required'],'Illinois':[100,0,50,35,false,6,10,true,'60-day temp permit','In-state collab req. during 4,000-hr transition'],'Indiana':[100,50,50,40,true,4,8,true,'Available','Separate Rx app; Tier 1 collab state'],'Iowa':[162,0,137,35,true,4,8,true,'Available','Full practice authority'],'Kansas':[75,0,60,35,true,2,6,true,'Available','Full practice; fast processing'],'Kentucky':[150,0,75,40,true,4,10,true,'Available','4-yr transition to independence'],'Louisiana':[200,0,100,45,false,6,12,false,'Not offered','Ongoing collab required; no transition; 6:1 ratio limit'],'Maine':[150,0,100,35,true,4,8,true,'Available','2-yr transition to independence'],'Maryland':[100,50,50,35,true,2,6,true,'Available','18-month transition; out-of-state cert exempt'],'Massachusetts':[240,0,120,35,false,6,12,true,'Available','2-yr Rx collab transition; non-Nursys'],'Michigan':[100,0,35,40,false,6,10,true,'Available','Ongoing collab required; non-Nursys'],'Minnesota':[165,0,95,35,true,4,8,true,'Available','2,080-hr transition to independence'],'Mississippi':[100,0,100,45,false,4,8,false,'Not offered','Tier 1 collab; in-state NP address required'],'Missouri':[60,0,45,40,true,4,8,false,'Not offered','Ongoing collab; bi-weekly meetings required'],'Montana':[200,0,100,35,true,4,8,true,'Available','Full practice authority'],'Nebraska':[150,50,75,35,true,4,8,true,'Available','2,000-hr transition; separate Rx app'],'Nevada':[200,0,100,40,true,4,10,true,'Available','2-yr/2,000-hr transition; geo collab until then'],'New Hampshire':[120,0,70,35,true,2,6,true,'Available','Full practice authority; fast'],'New Jersey':[200,40,100,40,false,6,12,false,'Not offered','Ongoing collab; COVID waivers ended Jan 2026'],'New Mexico':[150,0,75,35,true,2,6,true,'Available','Full practice authority'],'New York':[143,0,65,45,false,6,14,false,'Not offered','Non-Nursys. Collab req. as of July 1 2026'],'North Carolina':[175,0,75,40,true,6,10,false,'Not offered','Ongoing collab; monthly chart review; ~3:1 ratio'],'North Dakota':[180,0,80,35,true,2,6,true,'Available','Full practice authority; fast'],'Ohio':[100,0,65,40,false,4,10,true,'Available','Ongoing collab; annual meetings'],'Oklahoma':[175,0,100,40,true,4,8,true,'Available','Tier 1 collab; 6,240-hr transition to independence'],'Oregon':[325,0,200,35,true,4,10,true,'Available','Full practice; higher fees than most'],'Pennsylvania':[100,0,35,45,false,6,12,true,'Available','Ongoing collab; non-Nursys; physician availability req.'],'Rhode Island':[135,0,75,35,false,4,8,true,'Available','Full practice authority'],'South Carolina':[125,0,75,45,true,4,8,false,'Not offered','Tier 1 collab; geographic restriction'],'South Dakota':[100,0,75,35,true,2,6,true,'Available','1,040-hr transition to independence'],'Tennessee':[140,0,100,40,true,4,10,false,'Not offered','Tier 1 collab; travel req.; monthly meetings'],'Texas':[150,0,64,45,true,4,10,false,'Not offered','Ongoing collab; monthly meetings; high involvement'],'Utah':[100,0,50,35,true,2,6,true,'Available','Full practice authority; fast'],'Vermont':[190,0,100,35,false,4,8,true,'Available','2,400-hr transition to independence'],'Virginia':[130,0,130,40,true,4,10,true,'Available','5,400-hr transition to independence'],'Washington':[125,0,80,35,true,2,6,true,'Available','Full practice authority; fast'],'West Virginia':[175,0,100,40,true,4,10,true,'Available','3-yr Rx-only transition to independence'],'Wisconsin':[143,0,82,35,false,4,8,true,'Available','Transition to independence eff. Sept 2026'],'Wyoming':[75,0,60,35,true,2,4,true,'Available','Full practice; fastest processing']};
+
+// NP practice authority: [state,auth,collabType,phyInv,threshold,tier1,notes,ratioLimit]
+var NP_STATES2=[['Alabama','transition','Geographic','High','4,000 hrs (travel collab continues)',true,'Tier 1. Monthly meetings req.',null],['Alaska','independent','--','N/A',null,false,'Full practice authority',null],['Arizona','independent','--','N/A',null,false,'Full practice authority',null],['Arkansas','transition','Remote','Standard','6,240 hrs -> independent',false,'Separate Rx auth req.',null],['California','transition','Remote','Standard','4,600 hrs reduced; 3 yrs -> independent',false,'4:1 ratio limit',4],['Colorado','transition','Remote','Low','750 hrs -> independent (provisional Rx)',false,'Short threshold; Rx collab only',null],['Connecticut','transition','Remote','Standard','2,000 hrs -> independent',false,'No ratio limit',null],['Washington DC','independent','--','N/A',null,false,'Full practice authority',null],['Delaware','independent','--','N/A',null,false,'Full practice authority',null],['Florida','transition','Remote','Low','3,000 hrs -> independent (limited specialties)',false,'Specialty-limited independence',null],['Georgia','collab_required','Geographic','High',null,true,'Tier 1. No transition. Monthly meetings. In-state NP address required.',null],['Hawaii','independent','--','N/A',null,false,'Full practice authority',null],['Idaho','independent','--','N/A',null,false,'Full practice authority',null],['Illinois','transition','Remote','Standard','4,000 hrs -> independent',false,'In-state hours required',null],['Indiana','collab_required','Remote','High',null,true,'Tier 1. No transition. Weekly chart review.',null],['Iowa','independent','--','N/A',null,false,'Full practice authority',null],['Kansas','independent','--','N/A',null,false,'Full practice authority',null],['Kentucky','transition','Remote','Low','4 yrs -> independent',false,'High involvement for CS Rx yr 1',null],['Louisiana','collab_required','Remote','Low',null,false,'No transition. 6:1 ratio limit.',6],['Maine','transition','Remote','Low','2 yrs -> independent',false,'No ratio limit',null],['Maryland','transition','Remote','Low','18 months -> independent',false,'Out-of-state cert exempt',null],['Massachusetts','transition','Remote','Standard','2 yrs -> independent',false,'Rx collab only during transition',null],['Michigan','collab_required','Remote','Low',null,false,'No transition. Ongoing collab.',null],['Minnesota','transition','Remote','Low','2,080 hrs -> independent',false,'No ratio limit',null],['Mississippi','collab_required','Geographic','High',null,true,'Tier 1. No transition. Monthly meetings.',null],['Missouri','collab_required','Geographic','High',null,false,'No transition. Bi-weekly meetings.',null],['Montana','independent','--','N/A',null,false,'Full practice authority',null],['Nebraska','transition','Remote','Low','2,000 hrs -> independent',false,'No ratio limit',null],['Nevada','transition','Geographic','High','2 yrs or 2,000 hrs -> independent',false,'Geographic collab until threshold',null],['New Hampshire','independent','--','N/A',null,false,'Full practice authority',null],['New Jersey','collab_required','Remote','Standard',null,false,'No transition. COVID waivers ended Jan 2026.',null],['New Mexico','independent','--','N/A',null,false,'Full practice authority',null],['New York','collab_required','Remote','Standard','Was 3,600 hrs; reversed July 1 2026',false,'Collab req. as of July 1 2026.',null],['North Carolina','collab_required','Remote','High',null,false,'No transition. Monthly chart review. ~3:1 ratio.',3],['North Dakota','independent','--','N/A',null,false,'Full practice authority',null],['Ohio','collab_required','Remote','Standard',null,false,'No transition. Annual meetings.',null],['Oklahoma','transition','Remote','Standard','6,240 hrs -> independent',true,'Tier 1. Schedule II Rx still needs collab after transition.',null],['Oregon','independent','--','N/A',null,false,'Full practice authority',null],['Pennsylvania','collab_required','Remote','Standard',null,false,'No transition. Physician must be available.',null],['Rhode Island','independent','--','N/A',null,false,'Full practice authority',null],['South Carolina','collab_required','Geographic','Low',null,true,'Tier 1. No transition. Geographic collab.',null],['South Dakota','transition','Remote','Low','1,040 hrs -> independent',false,'Short threshold',null],['Tennessee','collab_required','Travel','High',null,true,'Tier 1. No transition. Monthly meetings. Travel requirements.',null],['Texas','collab_required','Remote','High',null,false,'No transition. Monthly meetings. High physician involvement.',null],['Utah','independent','--','N/A',null,false,'Full practice authority',null],['Vermont','transition','Remote','Standard','2,400 hrs -> independent',false,'No ratio limit',null],['Virginia','transition','Remote','Standard','5,400 hrs -> independent',false,'No ratio limit',null],['Washington','independent','--','N/A',null,false,'Full practice authority',null],['West Virginia','transition','Remote','Standard','3 yrs -> independent',false,'Rx prescribing only during transition',null],['Wisconsin','transition','Remote','Low','3,840 hrs -> independent (eff. Sept 2026)',false,'Becomes TTI state Sept 2026',null],['Wyoming','independent','--','N/A',null,false,'Full practice; fastest processing',null]];
+
+function getAuth2(name){var s=NP_STATES2.find(function(r){return r[0]===name;});return s?{auth:s[1],collabType:s[2],phyInv:s[3],threshold:s[4],tier1:s[5],notes:s[6],ratioLimit:s[7]}:null;}
+function isInhouseOk(name,n){var a=getAuth2(name);if(!a||a.auth==='independent')return false;if(a.collabType==='Geographic'||a.collabType==='Travel')return false;if(a.tier1)return false;if(a.ratioLimit!==null&&n&&n>a.ratioLimit)return false;return true;}
+function spdLabel2(s){var d=NP_STATE_DATA2[s];if(!d)return'';var av=(d[5]+d[6])/2;return av<=3?'Fast':av<=6?'Moderate':av<=10?'Slow':'Very Slow';}
+var SPD2={Fast:{bg:'#dcfce7',c:'#166534'},Moderate:{bg:'#fef9c3',c:'#854d0e'},Slow:{bg:'#ffedd5',c:'#9a3412'},'Very Slow':{bg:'#fee2e2',c:'#991b1b'}};
+
+// ── TAB: NP <> COLLAB PHYSICIAN ───────────────────────────────
+function renderCollabPhysician(){
+  var h='<div style="display:flex;gap:0;border-bottom:0.5px solid #dee2e6;margin-bottom:.75rem">';
+  [['cps-cur','Current cost'],['cps-tr','Transition savings'],['cps-by','By state type'],['cps-ph','Physician hire model']].forEach(function(sub,i){h+='<button id="cps-btn-'+sub[0]+'" style="padding:8px 14px;font-size:11px;font-weight:600;color:'+(i===0?'#5179F4':'#6c757d')+';cursor:pointer;border:none;background:none;border-bottom:2px solid '+(i===0?'#5179F4':'transparent')+'" onclick="showCPS(\''+sub[0]+'\')">'+sub[1]+'</button>';});
+  h+='</div><div id="cps-content"></div>';
+  document.getElementById('panel-collab-physician').innerHTML=h;showCPS('cps-cur');
+}
+function showCPS(k){document.querySelectorAll('[id^="cps-btn-"]').forEach(function(b){b.style.color='#6c757d';b.style.borderBottom='2px solid transparent';});var b=document.getElementById('cps-btn-'+k);if(b){b.style.color='#5179F4';b.style.borderBottom='2px solid #5179F4';}if(k==='cps-cur')renderCPSCurrent();else if(k==='cps-tr')renderCPSTrans();else if(k==='cps-by')renderCPSByState();else renderCPSPhys();}
+
+function sliderRow(id,lbl,mn,mx,def,step,suffix){return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><label style="font-size:11px;color:#6c757d;min-width:200px">'+lbl+'</label><input type="range" min="'+mn+'" max="'+mx+'" value="'+def+'" step="'+(step||1)+'" id="'+id+'" oninput="document.getElementById(\''+id+'-out\').textContent=this.value'+(suffix?'+\''+suffix+'\'':'')+';calcCPS(\''+id+'\')" style="flex:1"><span id="'+id+'-out" style="font-size:12px;font-weight:600;min-width:40px">'+def+(suffix||'')+'</span></div>';}
+
+function renderCPSCurrent(){
+  var h='<p style="font-size:11px;color:#6c757d;margin-bottom:.75rem">Zivian Connect: $600 base/APP/mo + $150/remote state + $250/cap-restricted state + $875/Tier 1 collab. Capped at 30 standard states.</p>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.75rem"><div class="ccard">';
+  h+=sliderRow('cpc-nap','Total NPs',1,120,4,1,'');h+=sliderRow('cpc-std','Remote collab states/NP',0,30,8,1,'');h+=sliderRow('cpc-cap','Cap-restricted states/NP',0,10,2,1,'');h+=sliderRow('cpc-t1','Tier 1 states/NP',0,7,1,1,'');
+  h+='</div><div style="background:#f8f9fa;border-radius:8px;padding:12px;font-size:11px;color:#414651"><b>State type guide</b><br><br><span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600">Remote collab</span> No geo restriction -- $150/state increment<br><br><span style="background:#ffedd5;color:#9a3412;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600">Cap-restricted</span> Geo/ratio restrictions -- $250/state<br><br><span style="background:#f3eefe;color:#5A3AAF;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600">Tier 1</span> AL,GA,SC,TN,MS,IN,OK -- $875/collab flat</div></div>';
+  h+='<div id="cpc-metrics" class="sg"></div><div id="cpc-table" class="tw"></div>';
+  document.getElementById('cps-content').innerHTML=h;calcCPS('cpc-nap');
+}
+function calcCPS(srcId){
+  var nap=+(document.getElementById('cpc-nap')||{value:4}).value,std=+(document.getElementById('cpc-std')||{value:8}).value,cap=+(document.getElementById('cpc-cap')||{value:2}).value,t1=+(document.getElementById('cpc-t1')||{value:1}).value;
+  var tier=collabTier2(nap),tot=Math.min(std+cap,30),rs=Math.min(std,tot),cs=Math.min(cap,tot-rs);
+  var base=ZCOLLAB2.std.base[tier],ri=ZCOLLAB2.std.stateInc[tier]*rs,ci=ZCOLLAB2.std.capRestrInc[tier]*cs,t1c=ZCOLLAB2.t1NP.perCollab[tier]*t1;
+  var moTot=(base+ri+ci+t1c)*nap,anTot=moTot*12,capped=(std+cap)>30;
+  var tl=['Base (<10 APPs)','10+ APPs','40+ APPs','100+ APPs'][tier];
+  var m=document.getElementById('cpc-metrics');if(m)m.innerHTML='<div class="sc warn"><p class="sl">Monthly total</p><p class="sv">'+fmt2(moTot)+'</p></div><div class="sc"><p class="sl">Annual total</p><p class="sv">'+fmt2(anTot)+'</p></div><div class="sc"><p class="sl">Per NP/yr</p><p class="sv">'+fmt2(nap?Math.round(anTot/nap):0)+'</p></div><div class="sc '+(capped?'warn':'ok')+'"><p class="sl">30-state cap</p><p class="sv">'+(capped?'At cap ('+Math.min(std+cap,30)+'/30)':'OK ('+Math.min(std+cap,30)+'/30)')+'</p></div><div class="sc"><p class="sl">Volume tier</p><p class="sv" style="font-size:12px">'+tl+'</p></div>';
+  var rows=[];if(base)rows.push({l:'Base ('+nap+' NPs)',r:fmt2(base)+'/NP/mo',q:'x'+nap,mo:base*nap,an:base*nap*12,n:tl});if(rs)rows.push({l:'Remote ('+rs+' states)',r:fmt2(ZCOLLAB2.std.stateInc[tier])+'/state/NP/mo',q:rs+'x'+nap,mo:ri*nap,an:ri*nap*12,n:'No geo restriction'});if(cs)rows.push({l:'Cap-restricted ('+cs+' states)',r:fmt2(ZCOLLAB2.std.capRestrInc[tier])+'/state/NP/mo',q:cs+'x'+nap,mo:ci*nap,an:ci*nap*12,n:'Geo or ratio restriction'});if(t1)rows.push({l:'Tier 1 ('+t1+' states)',r:fmt2(ZCOLLAB2.t1NP.perCollab[tier])+'/collab/mo',q:t1+'x'+nap,mo:t1c*nap,an:t1c*nap*12,n:'AL GA SC TN MS IN OK'});
+  var tbl='<table><thead><tr><th>Component</th><th style="text-align:right">Rate</th><th style="text-align:right">Qty</th><th style="text-align:right">Monthly</th><th style="text-align:right">Annual</th><th>Notes</th></tr></thead><tbody>';
+  rows.forEach(function(r){tbl+='<tr><td style="font-weight:500">'+r.l+'</td><td style="text-align:right;font-size:11px">'+r.r+'</td><td style="text-align:right">'+r.q+'</td><td style="text-align:right">'+fmt2(r.mo)+'</td><td style="text-align:right">'+fmt2(r.an)+'</td><td style="font-size:10px;color:#6c757d">'+r.n+'</td></tr>';});
+  tbl+='<tr style="background:#EBF0FF"><td style="font-weight:600">Total'+(capped?' (capped)':'')+'</td><td></td><td></td><td style="text-align:right;font-weight:600">'+fmt2(moTot)+'/mo</td><td style="text-align:right;font-weight:600">'+fmt2(anTot)+'/yr</td><td style="font-size:10px;color:#6c757d">Excl. licensing fees</td></tr></tbody></table>';
+  var te=document.getElementById('cpc-table');if(te)te.innerHTML=tbl;
+}
+
+function renderCPSTrans(){
+  var h='<p style="font-size:11px;color:#6c757d;margin-bottom:.75rem">Each transition state reaching independence eliminates $150/state/NP/yr permanently.</p><div class="ccard">';
+  h+=sliderRow('cpt-nap','Total NPs',1,20,4,1,'');h+=sliderRow('cpt-act','Transition states active/NP',0,18,8,1,'');h+=sliderRow('cpt-ach','Transition states achieved independence/NP',0,18,0,1,'');h+=sliderRow('cpt-perm','Permanent collab states/NP',0,15,3,1,'');
+  h+='</div><div id="cpt-metrics" class="sg"></div><div id="cpt-table" class="tw"></div>';
+  document.getElementById('cps-content').innerHTML=h;
+  document.querySelectorAll('[id^="cpt-"]').forEach(function(el){if(el.type==='range'){el.addEventListener('input',function(){calcCPSTrans();});}});
+  calcCPSTrans();
+}
+function calcCPSTrans(){
+  var nap=+(document.getElementById('cpt-nap')||{value:4}).value,act=+(document.getElementById('cpt-act')||{value:8}).value,ach=+(document.getElementById('cpt-ach')||{value:0}).value,perm=+(document.getElementById('cpt-perm')||{value:3}).value;
+  ach=Math.min(ach,act);
+  var tier=collabTier2(nap),base=ZCOLLAB2.std.base[tier],inc=ZCOLLAB2.std.stateInc[tier];
+  var todaySt=Math.min(act+perm,30),todayAnn=(base+inc*todaySt)*nap*12;
+  var scenarios=[{l:'Today (all transition states active)',st:todaySt},{l:'Half transitioned ('+Math.round(act/2)+' states)',st:Math.min(Math.round(act/2)+perm,30)},{l:'All '+act+' transition states independent',st:Math.min(perm,30)}];
+  var seen=new Set(),uniq=scenarios.filter(function(s){if(seen.has(s.st))return false;seen.add(s.st);return true;});
+  var tbl='<table><thead><tr><th>Scenario</th><th style="text-align:right">States with collab</th><th style="text-align:right">Monthly cost</th><th style="text-align:right">Annual cost</th><th style="text-align:right;color:#009B76">Annual savings vs today</th></tr></thead><tbody>';
+  uniq.forEach(function(sc,i){var an=(base+inc*sc.st)*nap*12,sav=todayAnn-an;tbl+='<tr'+(i===0?' style="background:#EBF0FF"':'')+'><td style="font-weight:'+(i===0?'600':'400')+'">'+sc.l+'</td><td style="text-align:right">'+sc.st+'</td><td style="text-align:right">'+fmt2(Math.round((base+inc*sc.st)*nap))+'/mo</td><td style="text-align:right">'+fmt2(Math.round(an))+'/yr</td><td style="text-align:right;font-weight:500;color:'+(sav>0?'#009B76':sav<0?'#D63B3B':'#6c757d')+'">'+(sav>0?'-'+fmt2(Math.round(sav)):sav===0?'--':'+'+fmt2(Math.round(Math.abs(sav))))+'</td></tr>';});
+  tbl+='</tbody></table>';
+  var fullSav=todayAnn-(base+inc*Math.min(perm,30))*nap*12;
+  var m=document.getElementById('cpt-metrics');if(m)m.innerHTML='<div class="sc warn"><p class="sl">Current annual cost</p><p class="sv">'+fmt2(Math.round(todayAnn))+'</p></div><div class="sc ok"><p class="sl">Max savings potential</p><p class="sv">'+fmt2(Math.round(fullSav))+'</p></div><div class="sc"><p class="sl">Savings/state/NP/yr</p><p class="sv">'+fmt2(inc*12)+'</p></div>';
+  var te=document.getElementById('cpt-table');if(te)te.innerHTML=tbl;
+}
+
+function renderCPSByState(){
+  var h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem"><label style="font-size:11px;color:#6c757d;min-width:180px">Total NPs (sets volume tier)</label><input type="range" min="1" max="120" value="4" step="1" id="cpb-nap" oninput="document.getElementById(\'cpb-nap-out\').textContent=this.value;calcCPSByState()" style="flex:1"><span id="cpb-nap-out" style="font-size:12px;font-weight:600">4</span></div><div id="cpb-metrics" class="sg"></div><div id="cpb-table" class="tw"></div>';
+  document.getElementById('cps-content').innerHTML=h;calcCPSByState();
+}
+function calcCPSByState(){
+  var nap=+(document.getElementById('cpb-nap')||{value:4}).value,t=collabTier2(nap);
+  var base=ZCOLLAB2.std.base[t],rem=ZCOLLAB2.std.stateInc[t],cap=ZCOLLAB2.std.capRestrInc[t],t1=ZCOLLAB2.t1NP.perCollab[t];
+  var tl=['Base (<10)','10+','40+','100+'][t];
+  var types=[{l:'Independent',mo:0,bg:'#dcfce7',c:'#166534',ex:'AK,AZ,WA,OR...',nt:'No collab needed -- $0'},{l:'Remote collab',mo:rem,bg:'#e0f2fe',c:'#0369a1',ex:'CT,IL,KY,MN...',nt:'Eliminated at independence'},{l:'Cap-restricted',mo:cap,bg:'#ffedd5',c:'#9a3412',ex:'NV,NC,TX...',nt:'Geo or ratio restriction'},{l:'Tier 1',mo:t1,bg:'#f3eefe',c:'#5A3AAF',ex:'AL,GA,SC,TN...',nt:'Per-collab; no independence pathway'}];
+  var tbl='<table><thead><tr><th>State type</th><th style="text-align:right">Rate/state/mo</th><th style="text-align:right">Rate/state/yr</th><th style="text-align:right">1 NP/yr</th><th style="text-align:right;background:#EBF0FF">All NPs/yr</th><th>Example states</th><th>Notes</th></tr></thead><tbody>';
+  tbl+='<tr style="background:#f8f9fa"><td><span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#f1f5f9;color:#475569">Base fee (per NP)</span></td><td style="text-align:right;font-weight:500">'+fmt2(base)+'/NP/mo</td><td style="text-align:right;font-weight:500">'+fmt2(base*12)+'/NP/yr</td><td style="text-align:right">'+fmt2(base*12)+'/yr</td><td style="text-align:right;background:#EBF0FF;font-weight:500">'+fmt2(base*12*nap)+'/yr</td><td style="font-size:10px;color:#6c757d">All collab states</td><td style="font-size:10px;color:#6c757d">Once per NP regardless of state count</td></tr>';
+  types.forEach(function(tp){tbl+='<tr><td><span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:'+tp.bg+';color:'+tp.c+'">'+tp.l+'</span></td><td style="text-align:right;font-weight:500">'+(tp.mo?fmt2(tp.mo)+'/state/mo':'$0')+'</td><td style="text-align:right;font-weight:500">'+(tp.mo?fmt2(tp.mo*12)+'/state/yr':'$0')+'</td><td style="text-align:right">'+(tp.mo?fmt2(tp.mo*12)+'/yr':'$0')+'</td><td style="text-align:right;background:#EBF0FF;font-weight:500">'+(tp.mo?fmt2(tp.mo*12*nap)+'/yr':'$0')+'</td><td style="font-size:10px;color:#6c757d">'+tp.ex+'</td><td style="font-size:10px;color:'+tp.c+'">'+tp.nt+'</td></tr>';});
+  tbl+='</tbody></table>';
+  var m=document.getElementById('cpb-metrics');if(m)m.innerHTML='<div class="sc"><p class="sl">Volume tier</p><p class="sv" style="font-size:12px">'+tl+'</p></div><div class="sc"><p class="sl">Base/NP/yr</p><p class="sv">'+fmt2(base*12)+'</p></div><div class="sc warn"><p class="sl">Remote collab/state/yr</p><p class="sv">'+fmt2(rem*12)+'</p></div><div class="sc"><p class="sl">Tier 1/state/yr</p><p class="sv">'+fmt2(t1*12)+'</p></div>';
+  var te=document.getElementById('cpb-table');if(te)te.innerHTML=tbl;
+}
+
+function renderCPSPhys(){
+  var h='<p style="font-size:11px;color:#6c757d;margin-bottom:.75rem">Compare Zivian marketplace vs FT or PT physician hire. FT A = physician licensed in all collab states. FT B = physician licensed only in some states, rest remain on Zivian.</p>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.75rem"><div class="ccard">';
+  [['cph-nap','Total NPs',1,20,4,1,''],['cph-rem','Remote states/NP',0,30,8,1,''],['cph-cap','Cap-restricted states/NP',0,10,2,1,''],['cph-t1','Tier 1 states/NP',0,7,1,1,''],['cph-lic','Physician already licensed (states)',0,51,13,1,'']].forEach(function(sl){h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><label style="font-size:10px;color:#6c757d;min-width:190px">'+sl[1]+'</label><input type="range" min="'+sl[2]+'" max="'+sl[3]+'" value="'+sl[4]+'" step="'+sl[5]+'" id="'+sl[0]+'" oninput="document.getElementById(\''+sl[0]+'-out\').textContent=this.value;calcCPSPhys()" style="flex:1"><span id="'+sl[0]+'-out" style="font-size:11px;font-weight:600;min-width:25px">'+sl[4]+'</span></div>';});
+  h+='</div><div class="ccard">';
+  [['cph-sal','FT physician salary ($K/yr)',200,450,300,10,'K'],['cph-ptr','PT hourly rate',100,250,165,5,'/hr'],['cph-pth','PT total hours/month',1,120,20,1,' hrs']].forEach(function(sl){h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><label style="font-size:10px;color:#6c757d;min-width:190px">'+sl[1]+'</label><input type="range" min="'+sl[2]+'" max="'+sl[3]+'" value="'+sl[4]+'" step="'+sl[5]+'" id="'+sl[0]+'" oninput="calcCPSPhys()" style="flex:1"><span id="'+sl[0]+'-out" style="font-size:11px;font-weight:600;min-width:45px">'+sl[4]+sl[6]+'</span></div>';});
+  h+='</div></div><div id="cph-metrics" class="sg"></div><div id="cph-table" class="tw"></div>';
+  document.getElementById('cps-content').innerHTML=h;calcCPSPhys();
+}
+function calcCPSPhys(){
+  var nap=+(document.getElementById('cph-nap')||{value:4}).value,rem=+(document.getElementById('cph-rem')||{value:8}).value,cap=+(document.getElementById('cph-cap')||{value:2}).value,t1=+(document.getElementById('cph-t1')||{value:1}).value,lic=+(document.getElementById('cph-lic')||{value:13}).value;
+  var sal=+(document.getElementById('cph-sal')||{value:300}).value*1000,ptr=+(document.getElementById('cph-ptr')||{value:165}).value,pth=+(document.getElementById('cph-pth')||{value:20}).value;
+  var so=document.getElementById('cph-sal-out');if(so)so.textContent='$'+(sal/1000).toFixed(0)+'K';
+  var ro=document.getElementById('cph-ptr-out');if(ro)ro.textContent='$'+ptr+'/hr';
+  var ho=document.getElementById('cph-pth-out');if(ho)ho.textContent=pth+' hrs';
+  var tier=collabTier2(nap),tot=Math.min(rem+cap,30),rs=Math.min(rem,tot),cs=Math.min(cap,tot-rs);
+  var zMo=(ZCOLLAB2.std.base[tier]+ZCOLLAB2.std.stateInc[tier]*rs+ZCOLLAB2.std.capRestrInc[tier]*cs+ZCOLLAB2.t1NP.perCollab[tier]*t1)*nap;
+  var zAnn=zMo*12,ftA=sal,ptA=pth*ptr*12;
+  var uncR=Math.max(0,rem-Math.min(lic,rem)),cl=Math.max(0,lic-rem),uncC=Math.max(0,cap-Math.min(cl,cap));cl=Math.max(0,cl-cap);var uncT=Math.max(0,t1-Math.min(cl,t1));
+  var rRes=Math.min(uncR+uncC,30),t1Res=uncT;
+  var residMo=(rRes>0||t1Res>0)?(ZCOLLAB2.std.base[tier]+ZCOLLAB2.std.stateInc[tier]*Math.min(uncR,rRes)+ZCOLLAB2.std.capRestrInc[tier]*Math.min(uncC,rRes-Math.min(uncR,rRes))+ZCOLLAB2.t1NP.perCollab[tier]*t1Res)*nap:0;
+  var ftB=sal+residMo*12;
+  var allC=[zAnn,ftA,ftB,ptA],minC=Math.min.apply(null,allC),best=['Zivian','FT all states','FT limited','PT physician'][allC.indexOf(minC)];
+  var m=document.getElementById('cph-metrics');if(m)m.innerHTML='<div class="sc warn"><p class="sl">Zivian/yr</p><p class="sv">'+fmt2(Math.round(zAnn))+'</p></div><div class="sc"><p class="sl">FT all states/yr</p><p class="sv" style="color:#5179F4">'+fmt2(Math.round(ftA))+'</p></div><div class="sc"><p class="sl">FT limited/yr</p><p class="sv" style="color:#009B76">'+fmt2(Math.round(ftB))+'</p></div><div class="sc"><p class="sl">PT physician/yr</p><p class="sv" style="color:#6B4FAF">'+fmt2(Math.round(ptA))+'</p></div><div class="sc ok"><p class="sl">Lowest cost</p><p class="sv" style="font-size:11px">'+best+'</p></div>';
+  var rows=[{l:'Zivian base',z:ZCOLLAB2.std.base[tier]*nap*12,a:0,b:0,p:0},{l:'Remote increment ('+rs+' states)',z:ZCOLLAB2.std.stateInc[tier]*rs*nap*12,a:0,b:0,p:0},{l:'Cap-restricted ('+cs+' states)',z:ZCOLLAB2.std.capRestrInc[tier]*cs*nap*12,a:0,b:0,p:0},{l:'Tier 1 ('+t1+' states)',z:ZCOLLAB2.t1NP.perCollab[tier]*t1*nap*12,a:0,b:0,p:0},{l:'Physician salary',z:0,a:sal,b:sal,p:0},{l:'Residual Zivian (uncovered states)',z:0,a:0,b:residMo*12,p:0},{l:'PT physician hours',z:0,a:0,b:0,p:ptA}];
+  var tbl='<table><thead><tr><th style="width:28%">Cost component</th><th style="text-align:right">Zivian</th><th style="text-align:right">FT all states</th><th style="text-align:right">FT limited</th><th style="text-align:right">PT physician</th></tr></thead><tbody>';
+  rows.forEach(function(r){if(!r.z&&!r.a&&!r.b&&!r.p)return;tbl+='<tr><td style="font-weight:500">'+r.l+'</td><td style="text-align:right">'+(r.z?fmt2(Math.round(r.z)):'--')+'</td><td style="text-align:right">'+(r.a?fmt2(Math.round(r.a)):'--')+'</td><td style="text-align:right">'+(r.b?fmt2(Math.round(r.b)):'--')+'</td><td style="text-align:right">'+(r.p?fmt2(Math.round(r.p)):'--')+'</td></tr>';});
+  tbl+='<tr style="background:#EBF0FF"><td style="font-weight:600">Total annual cost</td><td style="text-align:right;font-weight:600">'+fmt2(Math.round(zAnn))+'</td><td style="text-align:right;font-weight:600">'+fmt2(Math.round(ftA))+'</td><td style="text-align:right;font-weight:600">'+fmt2(Math.round(ftB))+'</td><td style="text-align:right;font-weight:600">'+fmt2(Math.round(ptA))+'</td></tr></tbody></table>';
+  var te=document.getElementById('cph-table');if(te)te.innerHTML=tbl;
+}
+
+// ── TAB: PASS-THROUGH FEES ────────────────────────────────────
+function renderPassthroughTab(){
+  document.getElementById('panel-passthrough').innerHTML='<div class="fr"><input type="text" id="pt2-q" placeholder="Search state..." oninput="calcPT2()" style="flex:1"><select id="pt2-type" onchange="calcPT2()"><option value="NP">NP license</option><option value="RN">RN license</option></select></div><div id="pt2-metrics" class="sg" style="grid-template-columns:repeat(4,1fr);margin-bottom:.5rem"></div><div id="pt2-table" class="tw"></div><div class="nb">Zivian admin: NP $300, RN $300. Nursys $30/state (CA,MI,NY,PA: manual ~$33). Education verify ~$20. BG check ~$35. NPDB $3 one-time per provider. All pass-through fees are identical regardless of vendor.</div>';
+  calcPT2();
+}
+function calcPT2(){
+  var q=(document.getElementById('pt2-q')||{value:''}).value.toLowerCase(),type=(document.getElementById('pt2-type')||{value:'NP'}).value;
+  var adm=ADMIN_FEES_Z[type]||300,EDU=20,BG=35,NURSYS=30,NPDB=3;
+  var nonN={'California':1,'Michigan':1,'New York':1,'Pennsylvania':1};
+  var states=Object.keys(NP_STATE_DATA2).filter(function(s){return s.toLowerCase().includes(q);}).sort();
+  var gB=0,gP=0,gA=0;
+  var tbl='<table><thead><tr><th>State</th><th style="text-align:right">Board fee</th><th style="text-align:right">Nursys/verify</th><th style="text-align:right">Edu verify</th><th style="text-align:right">BG check</th><th style="text-align:right">NPDB</th><th style="text-align:right;background:#EBF0FF">Pass-through total</th><th style="text-align:right">Zivian admin</th><th style="text-align:right;font-weight:600">All-in total</th><th>Notes</th></tr></thead><tbody>';
+  states.forEach(function(s,i){
+    var d=NP_STATE_DATA2[s];if(!d)return;
+    var nur=nonN[s]?33:NURSYS,bf=type==='NP'?(d[0]+(d[1]||0)+d[2]+d[3]):(d[2]+d[3]),pt=nur+EDU+BG+NPDB,all=bf+pt+adm;
+    gB+=bf;gP+=pt;gA+=all;
+    var imTag=d[4]?'<span style="font-size:9px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:4px;margin-left:3px">IMLC</span>':'';
+    var nmTag=nonN[s]?'<span style="font-size:9px;background:#fee2e2;color:#991b1b;padding:1px 4px;border-radius:4px;margin-left:3px">Manual verify</span>':'';
+    tbl+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:500">'+s+imTag+nmTag+'</td><td style="text-align:right">'+fmt2(bf)+'</td><td style="text-align:right">'+fmt2(nur)+'</td><td style="text-align:right">'+fmt2(EDU)+'</td><td style="text-align:right">~'+fmt2(BG)+'</td><td style="text-align:right">'+fmt2(NPDB)+'</td><td style="text-align:right;background:#f0f9ff;font-weight:500">'+fmt2(bf+pt)+'</td><td style="text-align:right">'+fmt2(adm)+'</td><td style="text-align:right;font-weight:600">'+fmt2(all)+'</td><td style="font-size:10px;color:#6c757d">'+d[9]+'</td></tr>';
+  });
+  if(states.length>1)tbl+='<tr style="background:#EBF0FF;border-top:1.5px solid #dee2e6"><td style="font-weight:600">Total ('+states.length+' states)</td><td style="text-align:right;font-weight:600">'+fmt2(gB)+'</td><td></td><td></td><td></td><td></td><td style="text-align:right;background:#dbeafe;font-weight:600">'+fmt2(gB+gP)+'</td><td style="text-align:right;font-weight:600">'+fmt2(adm*states.length)+'</td><td style="text-align:right;font-weight:700;font-size:13px">'+fmt2(gA)+'</td><td></td></tr>';
+  tbl+='</tbody></table>';
+  var n=states.length,m=document.getElementById('pt2-metrics');if(m)m.innerHTML='<div class="sc"><p class="sl">Total ('+n+' states)</p><p class="sv">'+fmt2(gA)+'</p></div><div class="sc"><p class="sl">Avg per state</p><p class="sv">'+fmt2(n?Math.round(gA/n):0)+'</p></div><div class="sc"><p class="sl">Pass-through/state</p><p class="sv">'+fmt2(Math.round(gP/Math.max(n,1)))+'</p></div><div class="sc"><p class="sl">Zivian admin</p><p class="sv">'+fmt2(adm)+'/lic</p></div>';
+  var te=document.getElementById('pt2-table');if(te)te.innerHTML=tbl;
+}
+
+// ── TAB: NP STATE GUIDE+ ──────────────────────────────────────
+function renderNPStateGuide(){
+  document.getElementById('panel-np-state-guide').innerHTML='<div class="fr"><input type="text" id="nsg-q" placeholder="Search state..." oninput="filterNSG()" style="flex:1"><select id="nsg-spd" onchange="filterNSG()"><option value="">All speeds</option><option value="Fast">Fast (1-3 wks)</option><option value="Moderate">Moderate (4-6 wks)</option><option value="Slow">Slow (7-10 wks)</option><option value="Very Slow">Very Slow (10+)</option></select><select id="nsg-tmp" onchange="filterNSG()"><option value="">All</option><option value="yes">Temp available</option><option value="no">No temp</option></select><select id="nsg-imlc" onchange="filterNSG()"><option value="">All</option><option value="yes">IMLC</option><option value="no">Non-IMLC</option></select><select id="nsg-auth" onchange="filterNSG()"><option value="">All scopes</option><option value="independent">Independent</option><option value="transition">Transition</option><option value="collab_required">Collab required</option></select><select id="nsg-srt" onchange="filterNSG()"><option value="state">A-Z</option><option value="cost">Cost high-low</option><option value="weeks">Slowest first</option></select></div><div id="nsg-metrics" class="sg" style="grid-template-columns:repeat(4,1fr);margin-bottom:.5rem"></div><div id="nsg-table" class="tw"></div><div class="nb">Board fees paid directly to state. DEA ($888 federal, 3-yr) is one-time per provider. Submit all states simultaneously -- total wait = slowest single state.</div>';
+  filterNSG();
+}
+function filterNSG(){
+  var q=(document.getElementById('nsg-q')||{value:''}).value.toLowerCase(),sp=(document.getElementById('nsg-spd')||{value:''}).value,tm=(document.getElementById('nsg-tmp')||{value:''}).value,im=(document.getElementById('nsg-imlc')||{value:''}).value,au=(document.getElementById('nsg-auth')||{value:''}).value,sr=(document.getElementById('nsg-srt')||{value:'state'}).value;
+  var AC={independent:{bg:'#dcfce7',c:'#166534'},transition:{bg:'#fef9c3',c:'#854d0e'},collab_required:{bg:'#fee2e2',c:'#991b1b'}};
+  var states=Object.keys(NP_STATE_DATA2).filter(function(s){var d=NP_STATE_DATA2[s];if(!d)return false;var spd=spdLabel2(s),auth=getAuth2(s);if(q&&!s.toLowerCase().includes(q))return false;if(sp&&spd!==sp)return false;if(tm==='yes'&&!d[7])return false;if(tm==='no'&&d[7])return false;if(im==='yes'&&!d[4])return false;if(im==='no'&&d[4])return false;if(au&&(!auth||auth.auth!==au))return false;return true;});
+  if(sr==='cost')states.sort(function(a,b){var da=NP_STATE_DATA2[a],db=NP_STATE_DATA2[b];return(db[0]+(db[1]||0)+db[2]+db[3])-(da[0]+(da[1]||0)+da[2]+da[3]);});else if(sr==='weeks')states.sort(function(a,b){return NP_STATE_DATA2[b][6]-NP_STATE_DATA2[a][6];});else states.sort();
+  var tC=0,wC=0;
+  var tbl='<table><thead><tr><th>State</th><th>Practice scope</th><th style="text-align:right">NP app fee</th><th style="text-align:right">Rx auth</th><th style="text-align:right">RN endorse</th><th style="text-align:right">BG check</th><th style="text-align:right;background:#EBF0FF">Board total</th><th style="text-align:center">IMLC</th><th style="text-align:center">Processing</th><th style="text-align:center">Speed</th><th style="text-align:center">Temp license</th><th>Notes</th></tr></thead><tbody>';
+  states.forEach(function(s,i){var d=NP_STATE_DATA2[s];if(!d)return;var bt=d[0]+(d[1]||0)+d[2]+d[3];tC+=bt;wC+=d[6];var spd=spdLabel2(s),sc=SPD2[spd]||{bg:'#f1f5f9',c:'#6c757d'},auth=getAuth2(s),al=auth?{independent:'Independent',transition:'Transition',collab_required:'Collab required'}[auth.auth]||auth.auth:'',ast=auth&&AC[auth.auth]?'background:'+AC[auth.auth].bg+';color:'+AC[auth.auth].c:'background:#f1f5f9;color:#6c757d';var t1=auth&&auth.tier1?'<span style="font-size:9px;background:#fae8ff;color:#7e22ce;padding:1px 4px;border-radius:4px;margin-left:3px">Tier 1</span>':'';tbl+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:500">'+s+t1+'</td><td><span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;'+ast+'">'+al+'</span></td><td style="text-align:right">'+fmt2(d[0])+'</td><td style="text-align:right">'+(d[1]?fmt2(d[1]):'incl.')+'</td><td style="text-align:right">'+fmt2(d[2])+'</td><td style="text-align:right">~'+fmt2(d[3])+'</td><td style="text-align:right;background:#f0f9ff;font-weight:500">'+fmt2(bt)+'</td><td style="text-align:center">'+(d[4]?'<span style="color:#2563eb">&#10003;</span>':'--')+'</td><td style="text-align:center;font-size:11px">'+d[5]+'-'+d[6]+' wks</td><td style="text-align:center"><span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:'+sc.bg+';color:'+sc.c+'">'+spd+'</span></td><td style="text-align:center;font-size:11px">'+(d[7]?'<span style="color:#009B76">&#10003; '+d[8]+'</span>':'<span style="color:#6c757d">No</span>')+'</td><td style="font-size:10px;color:#6c757d">'+d[9]+'</td></tr>';});
+  tbl+='</tbody></table>';
+  var n=states.length,fC=states.filter(function(s){return spdLabel2(s)==='Fast';}).length,tpC=states.filter(function(s){return NP_STATE_DATA2[s]&&NP_STATE_DATA2[s][7];}).length;
+  var m=document.getElementById('nsg-metrics');if(m)m.innerHTML='<div class="sc"><p class="sl">States shown</p><p class="sv">'+n+'</p></div><div class="sc"><p class="sl">Total board fees</p><p class="sv">'+fmt2(tC)+'</p></div><div class="sc ok"><p class="sl">Fast states (1-3 wks)</p><p class="sv">'+fC+'</p></div><div class="sc"><p class="sl">Temp available</p><p class="sv">'+tpC+'/'+n+'</p></div>';
+  var te=document.getElementById('nsg-table');if(te)te.innerHTML=tbl;
+}
+
+// ── TAB: NP ROSTER & COLLAB STRATEGY ─────────────────────────
+var PV_PROVIDERS2={
+  allison:{name:'Allison Josey',licensed:new Set(['Alabama','Alaska','Arizona','Colorado','Delaware','Florida','Georgia','Idaho','Illinois','Iowa','Kansas','Kentucky','Maryland','Massachusetts','Michigan','Mississippi','Montana','Nebraska','Nevada','New Hampshire','New Mexico','New York','North Carolina','North Dakota','Ohio','Oregon','Tennessee','Texas','Utah','Vermont','Virginia','West Virginia','Wisconsin'])},
+  becky:{name:'Becky Hamner',licensed:new Set(['California','Oregon','Washington','New Mexico','Nevada','Colorado','Texas','Florida','Tennessee','Michigan','Illinois','Alaska'])},
+  bianca:{name:'Bianca Lynch',licensed:new Set(['Texas','California','Colorado','Washington','Nevada','Maryland','Michigan','Montana','Nebraska','New York','Pennsylvania','Wisconsin'])},
+  heather:{name:'Heather Hanono',licensed:new Set(['Alabama','Alaska','Arizona','California','Colorado','Connecticut','Delaware','Washington DC','Florida','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Michigan','Missouri','Montana','Nevada','New Hampshire','New Jersey','North Dakota','New Mexico','New York','Ohio','Oregon','Pennsylvania','Rhode Island','South Dakota','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'])}
+};
+var PV2_SEL=new Set(),PV2_PROV='allison';
+
+function renderNPRosterStrategy(){
+  var h='<div style="display:flex;gap:0;border-bottom:0.5px solid #dee2e6;margin-bottom:.75rem">';
+  [['rs2-pv','Provider view'],['rs2-cs','Collab strategy'],['rs2-sa','State practice authority']].forEach(function(sub,i){h+='<button id="'+sub[0]+'-btn" style="padding:8px 14px;font-size:11px;font-weight:600;color:'+(i===0?'#5179F4':'#6c757d')+';cursor:pointer;border:none;background:none;border-bottom:2px solid '+(i===0?'#5179F4':'transparent')+'" onclick="showRS2(\''+sub[0]+'\')">'+sub[1]+'</button>';});
+  h+='</div><div id="rs2-content"></div>';
+  document.getElementById('panel-np-roster-strategy').innerHTML=h;showRS2('rs2-pv');
+}
+function showRS2(k){document.querySelectorAll('[id^="rs2-"][id$="-btn"]').forEach(function(b){b.style.color='#6c757d';b.style.borderBottom='2px solid transparent';});var b=document.getElementById(k+'-btn');if(b){b.style.color='#5179F4';b.style.borderBottom='2px solid #5179F4';}if(k==='rs2-pv')buildPV2();else if(k==='rs2-cs')buildCS2();else buildSA2();}
+
+function buildPV2(){
+  PV2_SEL=new Set(Object.keys(NP_STATE_DATA2));
+  var h='<div class="fr"><select id="pv2-pr" onchange="PV2_PROV=this.value;PV2_SEL=new Set(Object.keys(NP_STATE_DATA2));renderPV2()"><option value="allison">Allison Josey</option><option value="becky">Becky Hamner</option><option value="bianca">Bianca Lynch</option><option value="heather">Heather Hanono</option></select><select id="pv2-fl" onchange="renderPV2()"><option value="all">All states</option><option value="licensed">Licensed</option><option value="needed">Needs license</option><option value="independent">Independent</option><option value="transition">Transition</option><option value="collab_required">Collab required</option></select><select id="pv2-np" onchange="renderPV2()"><option value="3">3 NPs</option><option value="4" selected>4 NPs</option><option value="5">5 NPs</option><option value="7">7 NPs</option><option value="10">10 NPs</option></select></div>';
+  h+='<div style="margin-bottom:8px"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px"><button onclick="PV2_SEL=new Set(Object.keys(NP_STATE_DATA2));renderPV2()" style="font-size:10px;padding:2px 8px;border:0.5px solid #dee2e6;border-radius:4px;background:#fff;cursor:pointer">All</button><button onclick="PV2_SEL=new Set();renderPV2()" style="font-size:10px;padding:2px 8px;border:0.5px solid #dee2e6;border-radius:4px;background:#fff;cursor:pointer">None</button><button onclick="var p=PV_PROVIDERS2[PV2_PROV];PV2_SEL=new Set(Object.keys(NP_STATE_DATA2).filter(function(s){return!p.licensed.has(s);}));renderPV2()" style="font-size:10px;padding:2px 8px;border:0.5px solid #dbeafe;border-radius:4px;background:#dbeafe;cursor:pointer;color:#1e40af">Needs license</button><button onclick="PV2_SEL=new Set(NP_STATES2.filter(function(s){return s[1]===\'independent\';}).map(function(s){return s[0];}));renderPV2()" style="font-size:10px;padding:2px 8px;border:0.5px solid #dcfce7;border-radius:4px;background:#dcfce7;cursor:pointer;color:#166534">Independent only</button></div><div id="pv2-chips" style="display:flex;flex-wrap:wrap;gap:4px;max-height:95px;overflow-y:auto;padding:6px;background:#f8f9fa;border:0.5px solid #dee2e6;border-radius:6px"></div></div><div id="pv2-metrics" class="sg"></div><div class="tw" id="pv2-table"></div><div class="nb">Year 1 all-in = licensing cost (if needed) + 12 months collab. Collab cost = Zivian updated pricing. Click rows or chips to toggle selection.</div>';
+  document.getElementById('rs2-content').innerHTML=h;renderPV2();
+}
+function renderPV2(){
+  var pk=(document.getElementById('pv2-pr')||{value:'allison'}).value;PV2_PROV=pk;
+  var fl=(document.getElementById('pv2-fl')||{value:'all'}).value,nNPs=+((document.getElementById('pv2-np')||{value:4}).value);
+  var p=PV_PROVIDERS2[pk],tier=collabTier2(nNPs);
+  var AC={independent:{bg:'#dcfce7',c:'#166534',l:'Independent'},transition:{bg:'#fef9c3',c:'#854d0e',l:'Transition'},collab_required:{bg:'#fee2e2',c:'#991b1b',l:'Collab required'}};
+  var chEl=document.getElementById('pv2-chips');
+  if(chEl)chEl.innerHTML=Object.keys(NP_STATE_DATA2).sort().map(function(s){var sel=PV2_SEL.has(s),lic=p.licensed.has(s),auth=getAuth2(s),at=auth?auth.auth:'unknown';var bg=sel?(at==='independent'?'#dcfce7':at==='transition'?'#fef9c3':'#fee2e2'):'#f1f5f9';var c=sel?(at==='independent'?'#166534':at==='transition'?'#854d0e':'#991b1b'):'#94a3b8';return'<span onclick="PV2_SEL.has(\''+s+'\')?PV2_SEL.delete(\''+s+'\'):PV2_SEL.add(\''+s+'\');renderPV2()" style="cursor:pointer;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;border:0.5px solid '+(sel?c:'#dee2e6')+';background:'+bg+';color:'+c+'">'+s+(lic?'&#10003;':'')+'</span>';}).join('');
+  var states=Object.keys(NP_STATE_DATA2).sort().filter(function(s){var lic=p.licensed.has(s),auth=getAuth2(s),at=auth?auth.auth:'';if(fl==='licensed')return lic;if(fl==='needed')return!lic;if(fl==='independent')return at==='independent';if(fl==='transition')return at==='transition';if(fl==='collab_required')return at==='collab_required';return true;});
+  var sL=0,sC=0,sY=0,sN=0,iN=0;
+  var tbl='<table><thead><tr><th style="width:13%">State</th><th style="width:8%">License</th><th style="width:12%">Practice auth.</th><th style="text-align:right;width:7%">Board fee</th><th style="text-align:right;width:6%">Admin</th><th style="text-align:right;width:7%">Collab/mo</th><th style="text-align:right;width:7%">Collab/yr</th><th style="text-align:right;width:9%;background:#EBF0FF">Yr 1 all-in</th><th style="text-align:center;width:7%">Processing</th><th style="text-align:center;width:5%">Temp</th><th>Collab notes</th></tr></thead><tbody>';
+  states.forEach(function(s,i){
+    var d=NP_STATE_DATA2[s];if(!d)return;
+    var lic=p.licensed.has(s),sel=PV2_SEL.has(s),auth=getAuth2(s),at=auth?auth.auth:'unknown',ac=AC[at]||{bg:'#f1f5f9',c:'#64748b',l:at};
+    var bf=d[0]+(d[1]||0)+d[2]+d[3],adm=ADMIN_FEES_Z.NP,cmo=0;
+    if(auth&&at!=='independent'){if(auth.tier1)cmo=ZCOLLAB2.t1NP.perCollab[tier];else cmo=ZCOLLAB2.std.base[tier]+ZCOLLAB2.std.stateInc[tier];}
+    var cyr=cmo*12,yr1=(lic?0:(bf+adm))+cyr;
+    if(at==='independent')iN++;
+    if(sel){if(!lic)sL+=(bf+adm);sC+=cyr;sY+=yr1;sN++;}
+    var ih=isInhouseOk(s,nNPs),cn=at==='independent'?'No collab needed':ih?'In-house eligible':(auth?auth.notes||'':'');
+    var t1=auth&&auth.tier1?'<span style="font-size:9px;background:#fae8ff;color:#7e22ce;padding:1px 4px;border-radius:4px;margin-left:3px">T1</span>':'';
+    tbl+='<tr style="opacity:'+(sel?'1':'0.4')+'" onclick="PV2_SEL.has(\''+s+'\')?PV2_SEL.delete(\''+s+'\'):PV2_SEL.add(\''+s+'\');renderPV2()" '+(i%2===1?'class="alt"':'')+'>'
+      +'<td style="font-weight:500;cursor:pointer">'+(sel?'<span style="color:#5179F4">&#10003; </span>':'<span style="color:#dee2e6">&#9675; </span>')+s+t1+'</td>'
+      +'<td><span style="font-size:9.5px;font-weight:500;padding:1px 6px;border-radius:10px;background:'+(lic?'#dcfce7':'#f1f5f9')+';color:'+(lic?'#166534':'#6c757d')+'">'+(lic?'Licensed':'Needed')+'</span></td>'
+      +'<td><span style="font-size:9.5px;font-weight:500;padding:1px 6px;border-radius:10px;background:'+ac.bg+';color:'+ac.c+'">'+ac.l+'</span></td>'
+      +'<td style="text-align:right">'+(lic?'--':fmt2(bf))+'</td>'
+      +'<td style="text-align:right">'+(lic?'--':fmt2(adm))+'</td>'
+      +'<td style="text-align:right">'+(cmo?fmt2(cmo):at==='independent'?'<span style="color:#009B76">$0</span>':'--')+'</td>'
+      +'<td style="text-align:right">'+(cyr?fmt2(cyr):at==='independent'?'<span style="color:#009B76">$0</span>':'--')+'</td>'
+      +'<td style="text-align:right;background:#f0f9ff;font-weight:600">'+fmt2(yr1)+'</td>'
+      +'<td style="text-align:center;font-size:11px">'+d[5]+'-'+d[6]+' wks</td>'
+      +'<td style="text-align:center">'+(d[7]?'<span style="color:#009B76">&#10003;</span>':'--')+'</td>'
+      +'<td style="font-size:10px;color:'+(at==='independent'?'#009B76':ih?'#0369a1':'#6c757d')+'">'+cn+'</td>'
+      +'</tr>';
+  });
+  tbl+='<tr style="background:#EBF0FF;border-top:1.5px solid #dee2e6;font-weight:600"><td colspan="3">Selected ('+sN+')</td><td colspan="2" style="text-align:right">'+fmt2(sL)+' lic.</td><td style="text-align:right">'+fmt2(Math.round(sC/12))+'/mo</td><td style="text-align:right">'+fmt2(sC)+'/yr</td><td style="text-align:right;background:#dbeafe">'+fmt2(sY)+'</td><td colspan="3"></td></tr></tbody></table>';
+  var m=document.getElementById('pv2-metrics');if(m)m.innerHTML='<div class="sc ok"><p class="sl">Currently licensed</p><p class="sv">'+p.licensed.size+'</p></div><div class="sc"><p class="sl">Selected</p><p class="sv">'+sN+'</p></div><div class="sc"><p class="sl">Licensing cost (sel.)</p><p class="sv">'+fmt2(sL)+'</p></div><div class="sc warn"><p class="sl">Annual collab (sel.)</p><p class="sv">'+fmt2(sC)+'</p></div><div class="sc"><p class="sl">Year 1 all-in (sel.)</p><p class="sv">'+fmt2(sY)+'</p></div><div class="sc ok"><p class="sl">Independent states</p><p class="sv">'+iN+'</p></div>';
+  var te=document.getElementById('pv2-table');if(te)te.innerHTML=tbl;
+}
+
+function buildCS2(){
+  var allSt=Object.keys(NP_STATE_DATA2).sort(),n4=4;
+  var indep=[],trans=[],ihouseOk=[],tier1=[],geo=[],perm=[];
+  allSt.forEach(function(s){var a=getAuth2(s);if(!a)return;if(a.auth==='independent'){indep.push(s);return;}if(a.auth==='transition')trans.push(s);if(a.tier1)tier1.push(s);else if(a.collabType==='Geographic'||a.collabType==='Travel')geo.push(s);else if(isInhouseOk(s,n4))ihouseOk.push(s);else perm.push(s);});
+  var cats=[{l:'Independent -- no collab needed',st:indep,bg:'#dcfce7',c:'#166534',d:'License here first. Zero collab cost.'},{l:'Transition to independence',st:trans,bg:'#fef9c3',c:'#854d0e',d:'Collab until hours threshold. Track progress.'},{l:'In-house collab eligible',st:ihouseOk,bg:'#e0f2fe',c:'#0369a1',d:'Remote, no restrictions. In-house physician can serve.'},{l:'Tier 1 -- marketplace collab',st:tier1,bg:'#f3eefe',c:'#5A3AAF',d:'Zivian Tier 1. $875/collab. AL,GA,SC,TN,MS,IN,OK.'},{l:'Geographic/travel restriction',st:geo,bg:'#ffedd5',c:'#9a3412',d:'Physician must be physically present periodically.'},{l:'Ongoing collab -- remote',st:perm,bg:'#fee2e2',c:'#991b1b',d:'Career-long collab. Remote -- in-house may apply.'}];
+  var grid='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem">',tbl='<div class="tw"><table><thead><tr><th>State</th><th>Strategy</th><th>Practice auth.</th><th>Collab type</th><th>In-house?</th><th>Transition threshold</th><th>Notes</th></tr></thead><tbody>';
+  cats.forEach(function(cat){grid+='<div style="background:'+cat.bg+';border-radius:8px;padding:12px"><div style="font-size:10px;font-weight:600;color:'+cat.c+';text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">'+cat.l+'</div><div style="font-size:22px;font-weight:600;color:'+cat.c+';margin-bottom:3px">'+cat.st.length+'</div><div style="font-size:10px;color:'+cat.c+';opacity:.8">'+cat.d+'</div></div>';cat.st.forEach(function(s){var a=getAuth2(s),ih=isInhouseOk(s,n4),ihs=ih?'<span style="color:#009B76;font-weight:500">Yes'+(a&&a.ratioLimit?' ('+a.ratioLimit+':1)':'')+'</span>':'--';tbl+='<tr><td style="font-weight:500">'+s+'</td><td><span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:'+cat.bg+';color:'+cat.c+'">'+cat.l.split('--')[0].trim()+'</span></td><td style="font-size:11px">'+(a?a.auth==='independent'?'Independent':a.auth==='transition'?'Transition':'Collab req.':'--')+'</td><td style="font-size:11px">'+(a?a.collabType:'--')+'</td><td>'+ihs+'</td><td style="font-size:10px;color:#6c757d">'+(a&&a.threshold?a.threshold:'--')+'</td><td style="font-size:10px;color:#6c757d">'+(a?a.notes:'')+'</td></tr>';});});
+  grid+='</div>';tbl+='</tbody></table></div>';
+  document.getElementById('rs2-content').innerHTML='<div class="sg" style="margin-bottom:.75rem"><div class="sc ok"><p class="sl">Zero collab cost</p><p class="sv">'+indep.length+'</p><p class="ss">Independent states</p></div><div class="sc warn"><p class="sl">Eventually independent</p><p class="sv">'+trans.length+'</p><p class="ss">Transition states</p></div><div class="sc"><p class="sl">In-house eligible</p><p class="sv">'+ihouseOk.length+'</p></div><div class="sc"><p class="sl">Marketplace required</p><p class="sv">'+(tier1.length+geo.length)+'</p><p class="ss">Tier 1 + geo/travel</p></div></div>'+grid+tbl+'<div class="nb">In-house eligible = remote collab, no geo restriction, no ratio limit exceeded. Transition states become independent once NP meets the hours threshold. Tier 1 and geo/travel states require Zivian marketplace physician sourcing.</div>';
+}
+
+function buildSA2(){
+  document.getElementById('rs2-content').innerHTML='<div class="fr"><input type="text" id="sa2-q" placeholder="Search..." oninput="filterSA2()" style="flex:1"><select id="sa2-au" onchange="filterSA2()"><option value="">All states</option><option value="independent">Independent</option><option value="transition">Transition</option><option value="collab_required">Collab required</option></select></div><div class="tw" id="sa2-tbl"></div>';
+  filterSA2();
+}
+function filterSA2(){
+  var q=(document.getElementById('sa2-q')||{value:''}).value.toLowerCase(),af=(document.getElementById('sa2-au')||{value:''}).value;
+  var AC={independent:{bg:'#dcfce7',c:'#166534'},transition:{bg:'#fef9c3',c:'#854d0e'},collab_required:{bg:'#fee2e2',c:'#991b1b'}};
+  var tbl='<table><thead><tr><th style="width:16%">State</th><th style="width:16%">Practice authority</th><th style="width:13%">Collab type</th><th style="width:12%">Physician involvement</th><th style="width:14%">Transition threshold</th><th style="width:11%">Collab fee applies?</th><th>Key notes</th></tr></thead><tbody>';
+  NP_STATES2.forEach(function(s,i){if(q&&!s[0].toLowerCase().includes(q))return;if(af&&s[1]!==af)return;var ac=AC[s[1]]||{bg:'#f1f5f9',c:'#6c757d'};var ll={independent:'Independent',transition:'Transition to independence',collab_required:'Collab required (ongoing)'}[s[1]]||s[1];var cf=s[1]==='independent'?'<span style="color:#009B76;font-weight:500">No -- not needed</span>':s[1]==='transition'?'<span style="color:#854d0e;font-weight:500">Until threshold met</span>':'<span style="color:#991b1b;font-weight:500">Yes -- ongoing</span>';var t1=s[5]?'<span style="font-size:9px;background:#fae8ff;color:#7e22ce;padding:1px 5px;border-radius:4px;margin-left:4px">Tier 1</span>':'';var rt=s[7]?'<span style="font-size:10px;color:#E09000"> '+s[7]+':1 limit</span>':'';tbl+='<tr'+(i%2===1?' class="alt"':'')+'><td style="font-weight:500">'+s[0]+t1+rt+'</td><td><span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:'+ac.bg+';color:'+ac.c+'">'+ll+'</span></td><td style="font-size:11px">'+s[2]+'</td><td style="font-size:11px">'+s[3]+'</td><td style="font-size:10px;color:#6c757d">'+(s[4]||'--')+'</td><td>'+cf+'</td><td style="font-size:10px;color:#6c757d">'+s[6]+'</td></tr>';});
+  tbl+='</tbody></table>';
+  var te=document.getElementById('sa2-tbl');if(te)te.innerHTML=tbl;
+}
+
+// ── Patch show() for new tabs ─────────────────────────────────
+var _s1=show;show=function(key){_s1(key);if(key==='collab-physician')renderCollabPhysician();if(key==='passthrough')renderPassthroughTab();if(key==='np-state-guide')renderNPStateGuide();if(key==='np-roster-strategy')renderNPRosterStrategy();if(key==='map')renderMap();};
+
+// ── COVERAGE MAP ──────────────────────────────────────────────
+var MAP_VIEW='combined',MAP_CAND='heather',US_TOPO=null;
+var MAP_COLOR={"cov-high":"#009B76","cov-mid":"#33B593","cov-low":"#80D4BC","cov-zero":"#D0EDE6","h-high":"#5179F4","h-mid":"#7F99F7","h-low":"#B3C5FB","gap":"#F26B43","no-pts":"#f1f3f5"};
+var ABBR_NAME={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+var NAME_ABBR={};Object.keys(ABBR_NAME).forEach(function(ab){NAME_ABBR[ABBR_NAME[ab]]=ab;});
+function mapPts(s){if(MAP_VIEW==='php')return PHP[s]||0;if(MAP_VIEW==='welldyne')return WD[s]||0;return(PHP[s]||0)+(WD[s]||0);}
+function getBaseLic(){var b=new Set();["Allison Josey","Becky Hamner","Bianca Lynch","Priya Philip"].forEach(function(k){PR[k].states.forEach(function(s){b.add(s);});});return b;}
+function mapCat(ab){var p=mapPts(ab),base=getBaseLic(),h=PR["Heather Hanono"]&&PR["Heather Hanono"].states,cb=base.has(ab),ch=MAP_CAND==='heather'&&h&&h.has(ab);if(cb){return p>=20?"cov-high":p>=5?"cov-mid":p>=1?"cov-low":"cov-zero";}if(ch){return p>=20?"h-high":p>=5?"h-mid":p>=1?"h-low":"cov-zero";}return p>0?"gap":"no-pts";}
+function renderMap(){
+  var pat=ALL51.filter(function(s){return mapPts(s)>0;});
+  var covPt=pat.filter(function(s){var c=mapCat(s);return c!=="gap"&&c!=="no-pts";}).length;
+  var gapSt=pat.filter(function(s){return mapCat(s)==="gap";});
+  var totE=pat.reduce(function(a,s){return a+mapPts(s);},0);
+  var covE=pat.filter(function(s){return mapCat(s)!=="gap";}).reduce(function(a,s){return a+mapPts(s);},0);
+  var h='<div class="fr">'
+    +'<span style="font-size:11px;font-weight:600;color:#6c757d">Patient view:</span>'
+    +'<button id="mv-combined" class="tbtn'+(MAP_VIEW==="combined"?" ta":"")+'" onclick="setMV(\'combined\')">Combined</button>'
+    +'<button id="mv-php" class="tbtn'+(MAP_VIEW==="php"?" ta":"")+'" onclick="setMV(\'php\')">PHP</button>'
+    +'<button id="mv-welldyne" class="tbtn'+(MAP_VIEW==="welldyne"?" ta":"")+'" onclick="setMV(\'welldyne\')">WellDyne</button>'
+    +'<span style="margin-left:10px;font-size:11px;font-weight:600;color:#6c757d">Show:</span>'
+    +'<button id="mc-heather" class="tbtn'+(MAP_CAND==="heather"?" ta":"")+'" onclick="setMC(\'heather\')">+ Heather</button>'
+    +'<button id="mc-none" class="tbtn'+(MAP_CAND==="none"?" ta":"")+'" onclick="setMC(\'none\')">Base only</button>'
+    +'</div>';
+  h+='<div class="sg" style="grid-template-columns:repeat(4,1fr);margin-bottom:.75rem">'
+    +'<div class="sc"><p class="sl">Eligible ('+(MAP_VIEW==="combined"?"combined":MAP_VIEW)+') lives</p><p class="sv">'+totE.toLocaleString()+'</p></div>'
+    +'<div class="sc ok"><p class="sl">Coverage rate</p><p class="sv">'+Math.round(covE/totE*100)+'%</p><p class="ss">'+covE.toLocaleString()+' of '+totE.toLocaleString()+'</p></div>'
+    +'<div class="sc"><p class="sl">Patient states covered</p><p class="sv">'+covPt+'/'+pat.length+'</p></div>'
+    +'<div class="sc '+(gapSt.length?"warn":"ok")+'"><p class="sl">Coverage gaps</p><p class="sv">'+gapSt.length+'</p><p class="ss">'+(gapSt.length?gapSt.join(", "):"All covered")+'</p></div>'
+    +'</div>';
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#6c757d;margin-bottom:.5rem">';
+  var leg=[["#009B76","Covered 20+ pts"],["#33B593","Covered 5-19 pts"],["#80D4BC","Covered 1-4 pts"],["#D0EDE6","Covered, no pts"]];
+  if(MAP_CAND==="heather")leg=leg.concat([["#5179F4","Heather adds 20+ pts"],["#7F99F7","Heather adds 5-19 pts"],["#B3C5FB","Heather adds 1-4 pts"]]);
+  leg=leg.concat([["#F26B43","Gap — has patients"],["#f1f3f5","No patient demand"]]);
+  leg.forEach(function(l){h+='<span style="display:flex;align-items:center;gap:4px"><span style="width:11px;height:11px;border-radius:2px;background:'+l[0]+';border:0.5px solid #dee2e6;flex-shrink:0"></span>'+l[1]+'</span>';});
+  h+='</div><div id="map-wrap" style="width:100%;background:#f8f9fa;border-radius:8px;overflow:hidden"></div>'
+    +'<div id="map-tt" style="font-size:11px;margin-top:.4rem;min-height:18px;color:#6c757d;font-style:italic">Hover a state for details</div>';
+  document.getElementById("panel-map").innerHTML=h;
+  drawMap();
+}
+function drawMap(){
+  d3.select("#map-wrap").selectAll("*").remove();
+  var svg=d3.select("#map-wrap").append("svg").attr("viewBox","0 0 960 560").attr("width","100%").style("display","block");
+  var proj=d3.geoAlbersUsa().scale(1280).translate([480,300]);
+  var path=d3.geoPath(proj);
+  function go(us){
+    US_TOPO=us;
+    var feats=topojson.feature(us,us.objects.states).features;
+    svg.selectAll("path").data(feats).join("path")
+      .attr("d",path).attr("stroke","#fff").attr("stroke-width",0.6)
+      .attr("fill",function(d){var ab=NAME_ABBR[d.properties.name];return ab?MAP_COLOR[mapCat(ab)]:"#f1f3f5";})
+      .on("mouseover",function(event,d){
+        var ab=NAME_ABBR[d.properties.name];if(!ab)return;
+        var p=mapPts(ab),base=getBaseLic(),h=PR["Heather Hanono"]&&PR["Heather Hanono"].states;
+        var provs=["Allison Josey","Becky Hamner","Bianca Lynch","Priya Philip"].filter(function(k){return PR[k].states.has(ab);});
+        if(MAP_CAND==="heather"&&h&&h.has(ab)&&!base.has(ab))provs.push("Heather Hanono");
+        var txt=(ABBR_NAME[ab]||ab);
+        if(p>0){if(MAP_VIEW==="combined")txt+=" — PHP: "+(PHP[ab]||0)+", WellDyne: "+(WD[ab]||0)+", total: "+p+", ~"+Math.round(p*CONV_RATE)+" active est.";else txt+=" — "+(MAP_VIEW==="php"?"PHP":"WellDyne")+": "+p+" eligible";}else{txt+=" — no patients in this view";}
+        if(provs.length)txt+=" | "+provs.map(function(k){return k.split(" ")[0];}).join(", ");else txt+=" | No licensed provider";
+        var tt=document.getElementById("map-tt");if(tt)tt.textContent=txt;
+        d3.select(this).attr("stroke","#333").attr("stroke-width",1.5);
+      })
+      .on("mouseout",function(){
+        d3.select(this).attr("stroke","#fff").attr("stroke-width",0.6);
+        var tt=document.getElementById("map-tt");if(tt)tt.textContent="Hover a state for details";
+      });
+    feats.forEach(function(d){
+      var ab=NAME_ABBR[d.properties.name];if(!ab)return;
+      var p=mapPts(ab);if(!p)return;
+      var c=proj(d3.geoCentroid(d));if(!c)return;
+      var cat=mapCat(ab),fc=(cat==="cov-high"||cat==="h-high"||cat==="gap")?"#fff":"#1B1B2C";
+      svg.append("text").attr("x",c[0]).attr("y",c[1]-2).attr("text-anchor","middle").attr("font-size",7).attr("font-weight","bold").attr("fill",fc).attr("pointer-events","none").text(ab);
+      svg.append("text").attr("x",c[0]).attr("y",c[1]+7).attr("text-anchor","middle").attr("font-size",6.5).attr("fill",fc).attr("pointer-events","none").text(String(p));
+    });
+  }
+  if(US_TOPO)go(US_TOPO);else d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(go);
+}
+function setMV(v){MAP_VIEW=v;document.querySelectorAll("[id^='mv-']").forEach(function(b){b.className="tbtn";});var btn=document.getElementById("mv-"+v);if(btn)btn.className="tbtn ta";renderMap();}
+function setMC(v){MAP_CAND=v;document.querySelectorAll("[id^='mc-']").forEach(function(b){b.className="tbtn";});var btn=document.getElementById("mc-"+v);if(btn)btn.className="tbtn ta";renderMap();}
+// Patch show() to trigger map render
+// map show handled above
+</script></body></html>
